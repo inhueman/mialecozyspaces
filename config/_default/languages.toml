@@ -1,14 +1,13 @@
 ################################### English language #####################################
 [en]
-languageName = "En"
-languageCode = "en-us"
+label = "En"
+locale = "en-US"
 contentDir = "content/english"
 weight = 1
 
-
-################################### French language #####################################
+################################### French language (disabled until translated) #####################################
 [fr]
-languageName = "Fr"
-languageCode = "fr-fr"
+label = "Fr"
+locale = "fr-FR"
 contentDir = "content/french"
 weight = 2

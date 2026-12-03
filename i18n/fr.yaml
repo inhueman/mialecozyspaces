@@ -2,8 +2,8 @@
   translation: Lire la suite
 
 - id: subscribe_newslatter
-  translation: Abonnez-vous à la newsletter
-  
+  translation: Inspirez-vous
+
 - id: name
   translation: Nom
 
@@ -36,21 +36,21 @@
 
 - id: about_me
   translation: À propos de moi
-  
+
 - id: contact_me
   translation: Contactez moi
-  
+
 - id: follow_on
   translation: suivre sur
-  
+
 - id: privacy_policy
   translation: politique de confidentialité
 
 - id: newsletter
   translation: bulletins d'information
- 
+
 - id: newsletter_content
-  translation: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+  translation: Rejoignez notre communauté et recevez des conseils de décoration exclusifs et de l'inspiration directement dans votre boîte de réception.
 
 - id: categories_item
   translation: résultat de la recherche pour
@@ -63,6 +63,6 @@
 
 - id: search_placeholder
   translation: Type & Hit Enter...
-  
+
 - id: subscribe
-  translation: subscribe
+  translation: Inspirez-vous

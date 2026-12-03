@@ -2,8 +2,8 @@
 
 # main menu
 [[main]]
-name = "About"
-url = "about"
+name = "Home"
+url = ""
 weight = 1
 
 [[main]]
@@ -13,14 +13,14 @@ hasChildren = true
 
 [[main]]
 parent = "Spaces"
-name = "Bedroom"
-url = "categories/bedroom/"
+name = "Living Room"
+url = "categories/living-room/"
 weight = 1
 
 [[main]]
 parent = "Spaces"
-name = "Bathroom"
-url = "categories/bathroom/"
+name = "Bedroom"
+url = "categories/bedroom/"
 weight = 2
 
 [[main]]
@@ -31,50 +31,42 @@ weight = 3
 
 [[main]]
 parent = "Spaces"
-name = "Outdoor"
-url = "categories/outdoor/"
+name = "Small Spaces"
+url = "categories/small-spaces/"
 weight = 4
 
 [[main]]
 parent = "Spaces"
-name = "Living Room"
-url = "categories/living-room/"
+name = "Outdoor & Patio"
+url = "categories/outdoor-patio/"
 weight = 5
 
 [[main]]
 parent = "Spaces"
-name = "Patio"
-url = "categories/patio/"
+name = "Sustainable Living"
+url = "categories/sustainable-living/"
 weight = 6
 
 [[main]]
-parent = "Spaces"
-name = "Balcony"
-url = "categories/balcony/"
-weight = 7
-
-[[main]]
-parent = "Spaces"
-name = "Kitchen"
-url = "categories/kitchen/"
-weight = 8
-
-[[main]]
-parent = "Spaces"
-name = "Dining"
-url = "categories/dining/"
-weight = 9
-
-[[main]]
-name = "Shop"
-url = "shop"
+name = "Journal"
+url = "posts/"
 weight = 3
+
+[[main]]
+name = "Curated Shop"
+url = "shop/"
+weight = 4
+
+[[main]]
+name = "About"
+url = "about/"
+weight = 5
 
 
 # offcanvas menu
 [[offcanvas]]
-name = "About"
-url = "about"
+name = "Home"
+url = ""
 weight = 1
 
 [[offcanvas]]
@@ -84,14 +76,14 @@ hasChildren = true
 
 [[offcanvas]]
 parent = "Spaces"
-name = "Bedroom"
-url = "categories/bedroom/"
+name = "Living Room"
+url = "categories/living-room/"
 weight = 1
 
 [[offcanvas]]
 parent = "Spaces"
-name = "Bathroom"
-url = "categories/bathroom/"
+name = "Bedroom"
+url = "categories/bedroom/"
 weight = 2
 
 [[offcanvas]]
@@ -102,58 +94,65 @@ weight = 3
 
 [[offcanvas]]
 parent = "Spaces"
-name = "Outdoor"
-url = "categories/outdoor/"
+name = "Small Spaces"
+url = "categories/small-spaces/"
 weight = 4
 
 [[offcanvas]]
 parent = "Spaces"
-name = "Living Room"
-url = "categories/living-room/"
+name = "Outdoor & Patio"
+url = "categories/outdoor-patio/"
 weight = 5
 
 [[offcanvas]]
 parent = "Spaces"
-name = "Patio"
-url = "categories/patio/"
+name = "Sustainable Living"
+url = "categories/sustainable-living/"
 weight = 6
 
 [[offcanvas]]
-parent = "Spaces"
-name = "Balcony"
-url = "categories/balcony/"
-weight = 7
-
-[[offcanvas]]
-parent = "Spaces"
-name = "Kitchen"
-url = "categories/kitchen/"
-weight = 8
-
-[[offcanvas]]
-parent = "Spaces"
-name = "Dining"
-url = "categories/dining/"
-weight = 9
-
-[[offcanvas]]
-name = "Shop"
-url = "shop"
+name = "Journal"
+url = "posts/"
 weight = 3
 
+[[offcanvas]]
+name = "Curated Shop"
+url = "shop/"
+weight = 4
 
-# footer menu
+[[offcanvas]]
+name = "About"
+url = "about/"
+weight = 5
+
+[[offcanvas]]
+name = "Contact"
+url = "contact/"
+weight = 6
+
+
+# footer navigation links
 [[footer]]
-name = "facebook"
-URL = "/"
+name = "Journal"
+url = "posts/"
 weight = 1
 
 [[footer]]
-name = "instagram"
-URL = "/"
+name = "Curated Shop"
+url = "shop/"
 weight = 2
 
 [[footer]]
-name = "twitter"
-URL = "/"
+name = "About"
+url = "about/"
 weight = 3
+
+[[footer]]
+name = "Contact"
+url = "contact/"
+weight = 4
+
+[[footer]]
+name = "Privacy & Affiliate Disclosure"
+url = "privacy-policy/"
+weight = 5

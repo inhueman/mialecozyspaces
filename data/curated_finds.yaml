@@ -1,0 +1,85 @@
+items:
+  - id: linen-throw
+    title: Washed Belgian Linen Throw Blanket
+    room: Living Room
+    category: Textiles
+    retailer: Parachute Home
+    price: "$119"
+    badge: Editor's Favorite
+    rating: "4.9"
+    image: images/blog/02.jpg
+    summary: Stone-washed European flax throw with natural drape—adds instant tactile warmth to leather sofas and reading chairs year-round.
+    pros:
+      - Breathable in summer, cozy layered in winter
+      - Pre-washed softness with zero synthetic sheen
+    url: "https://www.amazon.com/s?k=washed+belgian+linen+throw+blanket&tag=mialecozy-20"
+  - id: brass-table-lamp
+    title: Warm Alabaster & Brushed Brass Table Lamp
+    room: Reading Nooks
+    category: Lighting
+    retailer: West Elm / Amazon
+    price: "$89"
+    badge: Best Value
+    rating: "4.8"
+    image: images/blog/03.jpg
+    summary: Diffused 2700K ambient glow that turns any corner armchair or bedside table into a calm evening retreat.
+    pros:
+      - Warm glare-free linen/alabaster shade
+      - Compact footprint for narrow side tables
+    url: "https://www.amazon.com/s?k=brushed+brass+warm+linen+table+lamp&tag=mialecozy-20"
+  - id: terracotta-planter-set
+    title: Hand-Thrown Terracotta Planter Trio
+    room: Sustainable Living
+    category: Planters & Greenery
+    retailer: Bloomscape / Amazon
+    price: "$44"
+    badge: Eco Pick
+    rating: "4.8"
+    image: images/blog/01.jpg
+    summary: Breathable unglazed clay pots with drainage saucers—keeps pothos, spider plants, and monstera roots healthy while grounding bright spaces.
+    pros:
+      - Natural porous clay prevents overwatering
+      - Warm earthy patina ages beautifully
+    url: "https://www.amazon.com/s?k=terracotta+planter+pots+with+saucers&tag=mialecozy-20"
+  - id: woven-storage-ottoman
+    title: Bouclé & Solid Wood Storage Ottoman
+    room: Small Spaces
+    category: Smart Storage
+    retailer: Wayfair / Amazon
+    price: "$128"
+    badge: Small-Space Hero
+    rating: "4.7"
+    image: images/blog/04.jpg
+    summary: Hidden interior compartment swallows seasonal throws, books, or entryway shoes while serving as extra guest seating.
+    pros:
+      - Dual-purpose seating + hidden 35L storage
+      - Solid rubberwood legs with rounded silhouette
+    url: "https://www.amazon.com/s?k=boucle+round+storage+ottoman+wood+legs&tag=mialecozy-20"
+  - id: cedar-soy-candle
+    title: Cedarwood & Bergamot Amber Glass Candle
+    room: Reading Nooks
+    category: Home Fragrance
+    retailer: Brooklinen / Amazon
+    price: "$32"
+    badge: Cozy Ritual
+    rating: "4.9"
+    image: images/blog/06.jpg
+    summary: Clean-burning soy-coconut wax blend with notes of warm cedar, vetiver, and subtle citrus for 55+ hours of slow evening burn.
+    pros:
+      - Phthalate-free & cotton wick
+      - Reusable apothecary amber jar
+    url: "https://www.amazon.com/s?k=cedarwood+bergamot+soy+candle+amber+glass&tag=mialecozy-20"
+  - id: woven-jute-rug
+    title: Hand-Braided Natural Jute & Cotton Rug (5x8)
+    room: Bedroom
+    category: Rugs & Flooring
+    retailer: Rugs USA / Amazon
+    price: "$145"
+    badge: Designer Staple
+    rating: "4.7"
+    image: images/blog/07.jpg
+    summary: Soft-underfoot cotton-jute weave that anchors bedrooms and open living areas with organic texture and low-profile edges.
+    pros:
+      - Cotton blend eliminates scratchy raw jute feel
+      - Biodegradable natural plant fibers
+    url: "https://www.amazon.com/s?k=soft+braided+jute+cotton+area+rug+5x8&tag=mialecozy-20"

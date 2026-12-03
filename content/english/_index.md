@@ -1,6 +1,5 @@
 ---
-title: "Home"
-date: 2021-10-16T11:07:10+06:00
-description: "this is meta description"
+title: "Miale Cozy Spaces — Interior Spaces & Curated Home Finds"
+description: "Discover inspiring home decor ideas, room-by-room styling guides, small-space storage strategies, and hand-picked home essentials for a warm, inviting home."
 draft: false
 ---

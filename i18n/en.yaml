@@ -1,68 +1,74 @@
 - id: read_more
-  translation: Read More
+  translation: Read Article
 
 - id: subscribe_newslatter
-  translation: Subscribe for newsletter
+  translation: Weekly Cozy Dispatch
 
 - id: name
   translation: Name
 
 - id: email
-  translation: Email
+  translation: Email address
 
 - id: message
-  translation: type your message here
+  translation: Tell us about your space or collaboration inquiry...
 
 - id: submit
-  translation: send message
+  translation: Send Message
 
 - id: get_in_touch
-  translation: get in touch
+  translation: Get in Touch
 
 - id: page_not_found
   translation: "404"
 
 - id: back_to_home
-  translation: Back To HomePage
+  translation: Back to Home
 
 - id: popular_posts
-  translation: popular posts
+  translation: Editor's Favorites
 
 - id: latest_posts
-  translation: latest posts
+  translation: Latest from the Journal
 
 - id: popular_topics
-  translation: popular topics
+  translation: Browse by Space
+
+- id: tags
+  translation: Popular Topics
 
 - id: about_me
-  translation: about me
+  translation: About Miale
 
 - id: contact_me
-  translation: contact me
+  translation: Contact
 
 - id: follow_on
-  translation: follow on
+  translation: Follow Along
 
 - id: privacy_policy
-  translation: privacy policy
+  translation: Privacy Policy
 
 - id: newsletter
-  translation: newsletter
+  translation: Weekly Cozy Dispatch
 
 - id: newsletter_content
-  translation: Subscribe to our Newsletter
+  translation: Room makeovers, seasonal styling guides, and hand-picked home finds—delivered once a week.
 
 - id: categories_item
-  translation: showing items form
+  translation: Curated Spaces
 
 - id: prev_post
-  translation: Previous Post
+  translation: Previous Article
 
 - id: next_post
-  translation: Next Post
+  translation: Next Article
 
 - id: search_placeholder
-  translation: Type & Hit Enter...
+  translation: Search rooms, decor ideas, or home finds...
+
+- id: search_for
+  translation: Search results for
 
 - id: subscribe
-  translation: subscribe
+  translation: Join the Dispatch

@@ -1,41 +1,44 @@
 #################### default parameters ################################
 # favicon
-favicon = "images/favicon.png"
+favicon = "assets/images/favicon.png"
 # logo
 logo = "images/miale-logo.png"
 logo_dark = "images/miale-logo-white.png"
 # use `px` or `x` with logo_width, example: "100px".
-# Note: logo_width is not work with .svg file
-logo_width = "100px"
+logo_width = "160px"
 # logo text will only show when logo is missing.
-logo_text = "Boilerplate"
+logo_text = "Miale Cozy Spaces"
 # navbar fixed to top
 navbar_fixed = true
 # theme-mode
 theme_switcher = true
-theme_default = "automatic" # available options [light/dark/automatic]
+theme_default = "light" # available options [light/dark/automatic]
 # copyright
-theme_copyright = true
-copyright = "Miale Cozy Spaces"
+theme_copyright = false
+copyright = "© 2026 Miale Cozy Spaces. Curated home decor, interior inspiration, and thoughtful living."
+tagline = "Warm, livable interiors & curated home finds."
+affiliate_disclosure = "Transparency Note: Miale Cozy Spaces is reader-supported. When you buy through curated links on our site, we may earn an affiliate commission at no extra cost to you."
 
 # search
 search = true
-# custom script on header, example: custom_script= "<script>console.log(\"Hello World\")</script>"
+# custom script on header
 custom_script = ""
-# google tag manager, see https://developers.google.com/tag-manager/
-google_tag_manager = "" # example: G-XXXXXXXXXX
+# google tag manager
+google_tag_manager = "GTM-M44THF2J"
 # OpenGraph / Twitter Card metadata
-description = ""
-image = "images/logo.png"                # this image will be used as fallback if a page has no image of its own
+description = "Discover inspiring home decor ideas, curated room makeovers, small-space storage solutions, and hand-picked home finds for a warm, inviting home."
+image = "images/blog/02.jpg"
 
 [Author]
-name = "inhueman"
-twitter = "mialecozy" # Twitter username without @
+name = "Miale Editorial"
+bio = "Interior stylist & home curation team sharing warm, tactile, budget-smart room ideas and tested home essentials."
+avatar = "images/author.png"
+twitter = "mialecozy"
 # contact form action
-contact_form_action = "#" # contact form works with https://formspree.io
+contact_form_action = "#"
 
 # contact info
-address = "184 Main Collins Street, West Victoria New york, United State."
+address = "Studio & Editorial Desk — Remote"
 phone = ""
 email = "hello@mialecozy.online"
 
@@ -44,70 +47,62 @@ mainSections = ["posts"]
 
 # Preloader
 [preloader]
-enable = true
-preloader = "" # use jpg, png, svg or gif format.
+enable = false
+preloader = ""
 
 # Subscription
 [subscription]
 enable = true
-# mailchimp subsciption
-mailchimp_form_action = "https://gmail.us4.list-manage.com/subscribe/post?u=463ee871f45d2d93748e77cad&amp;id=a0a2c6d074" # replace this url with yours
-mailchimp_form_name = "b_463ee871f45d2d93748e77cad_a0a2c6d074"                                                           # replace this code with yours
+mailchimp_form_action = ""
+mailchimp_form_name = ""
 
-# matomo tracking: see https://matomo.org/
+# matomo tracking
 [matomo]
 enable = false
-url = ""       # your matomo url
-id = ""        # your matomo id
+url = ""
+id = ""
 
-# baidu analytics: see https://tongji.baidu.com/
+# baidu analytics
 [baidu]
 enable = false
-analytics_id = "" # Your ID
+analytics_id = ""
 
-# plausible analytics: see https://plausible.io/
+# plausible analytics
 [plausible]
 enable = false
-domain = ""    # yourdomain.com
+domain = ""
 
-# counter analytics: see https://counter.dev/setup.html
+# counter analytics
 [counter]
 enable = false
-username = ""  # your username
+username = ""
 
 # site verifications
 [site_verification]
-google = "" # Your verification code
-bing = ""   # Your verification code
-baidu = ""  # Your verification code
+google = ""
+bing = ""
+baidu = ""
 
-# Instagram feed
+# Instagram feed (disabled until token is connected)
 [instafeed]
-enable = true
-access_token = "IGQWROY01FZAEl3RDRDc0NEUjBnaThlSzFnLXg0LU44dFF3YXJISmh2QnVhZAmpDXzZACWmkyTm0xZA3BEUWRUOWJ4XzZABUFdwTUpEUm1YVndRVDJqWjFlbUp2YlJoRmpfUmhsZAnRYRHBmVkVaTFMzVEpWTDQyQUtIcjgZD"
+enable = false
 
 # cookies
 [cookies]
 enable = false
 expire_days = 2
-content = "This site uses cookies. By continuing to use this website, you agree to their use."
+content = "This site uses cookies to enhance your browsing experience."
 button = "I Accept"
 
 ######################## sidebar widgets #########################
 [widgets]
 sidebar = ["author", "categories", "tags", "newsletter"]
-# available widget : search,categories,tags,recent-post
 
 ############################# social site ########################
 [[social]]
 name = "Pinterest"
-icon = "fab fa-pinterest"
+icon = "fab fa-pinterest-p"
 url = "https://www.pinterest.com/mialecozy/"
-
-[[social]]
-name = "TikTok"
-icon = "fab fa-tiktok"
-url = "https://www.tiktok.com/@mialecozyspaces"
 
 [[social]]
 name = "Instagram"
@@ -115,11 +110,38 @@ icon = "fab fa-instagram"
 url = "https://www.instagram.com/mialecozy/"
 
 [[social]]
+name = "TikTok"
+icon = "fab fa-tiktok"
+url = "https://www.tiktok.com/@mialecozyspaces"
+
+[[social]]
 name = "Threads"
-icon = "fab fa-threads"
+icon = "fas fa-at"
 url = "https://www.threads.net/@mialecozy"
 
 [[social]]
 name = "Twitter"
 icon = "fab fa-twitter"
 url = "https://twitter.com/mialecozy"
+
+[variables]
+font_primary = "Plus Jakarta Sans"
+font_primary_type = "sans-serif"
+font_secondary = "Playfair Display"
+font_secondary_type = "serif"
+color_primary = "#243329"
+body_color = "#FAF7F2"
+text_color = "#4A524C"
+text_dark = "#1A1D1B"
+text_light = "#6E756F"
+border_color = "#E4DDD3"
+dark_body_color = "#141715"
+dark_text_color = "#D4D0C8"
+dark_text_dark = "#F4F0EA"
+dark_text_light = "#9BA099"
+dark_border_color = "#2B302C"
+black = "#111312"
+white = "#FFFFFF"
+dark = "#1C201D"
+light = "#F2ECE3"
+

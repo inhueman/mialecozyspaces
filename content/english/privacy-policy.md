@@ -1,27 +1,30 @@
 ---
-title: "Privacy Policy"
-date: "2021-07-14"
-description: "this is meta description"
-# layout: "privacy-policy"
+title: "Privacy Policy & Affiliate Disclosure"
+date: 2024-10-15
+lastmod: 2026-12-03
+description: "Read the Miale Cozy Spaces privacy policy, cookie practices, and FTC affiliate marketing disclosure."
 draft: false
 ---
 
-## What personal data we collect and why we collect it
+At **Miale Cozy Spaces** (`https://mialecozy.online/`), your trust and privacy come first. Below is a clear summary of how we handle site data and how our affiliate partnerships work.
 
-### PLEASE READ THIS STATEMENT CAREFULLY TO UNDERSTAND HOW CHARITY COLLECTS, USES AND STORES YOUR PERSONAL DATA.
+## FTC Affiliate Disclosure
 
-## Comments
-Comments – When visitors leave comments on the site we collect the data shown in the comments form, and also the visitor’s IP address and browser user agent string to help spam detection. An anonymized string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. The Gravatar service privacy policy is available here: https://automattic.com/privacy/. After approval of your comment, your profile picture is visible to the public in the context of your comment.
+Miale Cozy Spaces participates in affiliate marketing programs—including the Amazon Services LLC Associates Program and select home & lifestyle retail partner networks—designed to provide a means for sites to earn advertising fees by linking to vetted products.
 
-## Media
-If you upload images to the website, you should avoid uploading images with embedded location data (EXIF GPS) included. Visitors to the website can download and extract any location data from images on the website.
+- **No Extra Cost to You:** Clicking an affiliate link and making a purchase never increases the price you pay.
+- **Editorial Independence:** Product selections are guided by material quality, aesthetic fit, and reader usefulness. Sponsored or affiliate links are tagged with `rel="sponsored noopener noreferrer"` in accordance with search and FTC best practices.
 
-## Contact forms and cookies
-If you leave a comment on our site you may opt-in to saving your name, email address and website in cookies. These are for your convenience so that you do not have to fill in your details again when you leave another comment. These cookies will last for one year.
-If you visit our login page, we will set a temporary cookie to determine if your browser accepts cookies. This cookie contains no personal data and is discarded when you close your browser.
+## Information We Collect
 
-## What rights you have over your data
-If you have an account on this site, or have left comments, you can request to receive an exported file of the personal data we hold about you, including any data you have provided to us. You can also request that we erase any personal data we hold about you. This does not include any data we are obliged to keep for administrative, legal, or security purposes.
+- **Analytics & Performance:** We may use privacy-conscious analytics (such as Google Tag Manager) to understand which room guides are most helpful to readers, including aggregate page views, device types, and referral sources.
+- **Newsletter & Contact Forms:** When you voluntarily subscribe to our Weekly Cozy Dispatch or submit our contact form, we collect your name and email address solely to respond to your message or deliver the newsletter you requested. You can unsubscribe at any time.
+- **Theme Preference:** Your light or dark reading mode preference is stored locally in your browser via `localStorage` and is never transmitted to third parties.
 
-## Where we send your data
-Visitor comments may be checked through an automated spam detection service.
+## External Links
+
+Our articles and Curated Shop include links to third-party retailers and inspiration platforms. Once you leave `mialecozy.online`, those sites operate under their own privacy policies and cookie practices.
+
+## Your Rights & Contact
+
+You may request access to, correction of, or deletion of any personal contact information you have shared with us by emailing [hello@mialecozy.online](mailto:hello@mialecozy.online).

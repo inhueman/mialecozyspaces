@@ -1,30 +1,30 @@
 ---
-title: "About"
-date: 2021-10-16T11:07:10+06:00
-description: "this is meta description"
+title: "About Miale Cozy Spaces"
+date: 2024-10-16T11:07:10+03:00
+lastmod: 2026-12-03T08:55:00+03:00
+description: "Meet Miale Cozy Spaces—an interior styling journal and curated home finds resource dedicated to warm, livable, budget-smart rooms."
 image: "images/author.png"
-author_name: "inhueman"
+author_name: "Miale Editorial"
 draft: false
 ---
 
-**Welcome to Miale Cozy Spaces!**<br>
-At Miale, we believe that every home tells a story—and we’re here to help you craft yours! Our cozy corners and vibrant nooks are all about embracing creativity, comfort, and a touch of magic.
+**Welcome to Miale Cozy Spaces**—an independent interior spaces journal and curated home finds guide built around one belief: a comforting, well-composed home shouldn't require a designer retainer or a luxury budget.
 
-## Our Philosophy
-Home is where your heart is. We celebrate the beauty of sustainable living by blending innovative decor ideas with eco-friendly choices. Our content inspires you to transform your space into a warm haven that reflects your unique style.
+## Our Design Philosophy
 
-## What We Explore
-Join us as we dive into chic DIY projects that breathe new life into thrifted finds, explore seasonal inspirations that keep your home fresh, and discover budget-friendly hacks that make stylish living accessible to everyone.
-{{< list-inline >}}
-  {{< list-item "fas fa-plane" "seasonal inspirations" >}}
-  {{< list-item "fas fa-tshirt" "budget friendly hacks" >}}
-  {{< list-item "fas fa-camera" "DIY projects" >}}
-{{< /list-inline >}}
+Every room tells a story through texture, light, and thoughtful function. Instead of chasing fleeting micro-trends, we focus on timeless, tactile foundations—natural wood, breathable linen, warm 2700K lighting, living greenery, and clever storage that keeps everyday life calm.
 
-## Join the Journey
-So grab your favorite drink, settle in, and explore with us! Whether you’re looking for clever storage solutions or the latest trends in home decor, Miale Cozy Spaces is your go-to source for turning your house into a home—one delightful detail at a time. Your cozy adventure starts here!
+## How We Curate & Recommend Products
 
-## my blog also publish on
-{{< image class="me-2" title="image" src="/images/mashable.jpg" alt="image">}}
-{{< image class="me-2" title="image" src="/images/tumblr.jpg" alt="image">}}
-{{< image class="me-2" title="image" src="/images/medium.jpg" alt="image">}}
+When we feature a piece in our **Curated Shop** or inside a room guide, we evaluate it across four practical criteria:
+
+- **Material Longevity:** Solid wood, stoneware, terracotta, organic cotton, and Belgian flax over disposable synthetics.
+- **Scale & Apartment Friendliness:** Pieces that fit real-world living rooms, narrow entryways, and compact bedrooms.
+- **Design Versatility:** Neutral, warm accents that transition gracefully from summer light to cozy winter evenings.
+- **Fair Value:** Transparent price-to-craftsmanship balance across budget and mid-tier retailers.
+
+## Reader-Supported Transparency
+
+Miale Cozy Spaces is reader-supported. Some links to home retailers in our guides and shop pages are affiliate links, meaning we may earn a small commission at no additional cost to you if you choose to make a purchase. We only highlight pieces that fit our editorial standards and genuinely elevate a space.
+
+Have a room dilemma or collaboration idea? [Reach out to our editorial desk](/contact/)—we'd love to hear from you.

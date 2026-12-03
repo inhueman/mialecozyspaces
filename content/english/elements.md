@@ -1,9 +1,10 @@
 ---
 title: "Elements"
 date: 2021-10-16T11:07:10+06:00
-description: "this is meta description"
+description: "Theme typography and component reference."
 layout: "elements"
-draft: false
+noindex: true
+draft: true
 ---
 
 # Heading
