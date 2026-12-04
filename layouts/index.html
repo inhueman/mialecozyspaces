@@ -1,6 +1,6 @@
 {{ define "main" }}
 
-{{ $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+{{ $posts := where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts")) }}
 
 <!-- Editorial Split Hero -->
 <section class="hero-editorial">

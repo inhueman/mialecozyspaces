@@ -1,5 +1,5 @@
 {{ $items := slice }}
-{{ range (where site.RegularPages "Section" "in" site.Params.mainSections) }}
+{{ range (where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts"))) }}
   {{ $imgURL := "" }}
   {{ with .Params.image }}
     {{ if fileExists (add "assets/" .) }}

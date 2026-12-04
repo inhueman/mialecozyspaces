@@ -12,9 +12,9 @@
     "last 1 Safari versions"
 ],
 "scripts": {
-    "dev": "cd exampleSite; hugo server || hugo server --themesDir ../..",
-    "test": "cd exampleSite; hugo server --themesDir ../.. --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --verbose --verboseLog --buildDrafts --buildExpired --buildFuture --watch --forceSyncStatic -e production --minify|| hugo server --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --verbose --verboseLog --buildDrafts --buildExpired --buildFuture --watch --forceSyncStatic -e production --minify",
-    "build": "cd exampleSite; hugo || hugo --themesDir ../.. --gc --minify --templateMetrics --templateMetricsHints --verbose --verboseLog --buildDrafts --buildExpired --buildFuture --forceSyncStatic",
+    "dev": "hugo server --disableFastRender",
+    "test": "hugo server --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --verbose --buildDrafts --buildExpired --buildFuture --watch -e production --minify",
+    "build": "hugo --gc --minify",
     "update": "hugo mod clean && hugo mod get -u ./... && hugo mod tidy"
 },
 "dependencies": {

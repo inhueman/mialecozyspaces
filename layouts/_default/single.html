@@ -2,7 +2,7 @@
 {{ $page := . }}
 {{ if .IsPage }}
   {{ $section := .Section }}
-  {{ if in site.Params.mainSections $section }}
+  {{ if in (site.Params.mainSections | default (slice "posts")) $section }}
     <article class="single-article-page">
       <!-- Article Header -->
       <section class="article-hero pt-5 pb-4">
@@ -209,7 +209,7 @@
               <!-- Related Articles -->
               {{ $related := site.RegularPages.Related $page | first 3 }}
               {{ if lt (len $related) 1 }}
-                {{ $related = (where site.RegularPages "Section" "in" site.Params.mainSections) | symdiff (slice $page) | first 3 }}
+                {{ $related = (where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts"))) | symdiff (slice $page) | first 3 }}
               {{ end }}
               {{ if gt (len $related) 0 }}
               <section class="related-posts" aria-labelledby="related-posts-title">

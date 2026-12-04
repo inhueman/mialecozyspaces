@@ -29,11 +29,9 @@ google_tag_manager = "GTM-M44THF2J"
 description = "Discover inspiring home decor ideas, curated room makeovers, small-space storage solutions, and hand-picked home finds for a warm, inviting home."
 image = "images/blog/02.jpg"
 
-[Author]
-name = "Miale Editorial"
-bio = "Interior stylist & home curation team sharing warm, tactile, budget-smart room ideas and tested home essentials."
-avatar = "images/author.png"
-twitter = "mialecozy"
+# Main Sections (must stay above [Author] table)
+mainSections = ["posts"]
+
 # contact form action
 contact_form_action = "#"
 
@@ -42,8 +40,11 @@ address = "Studio & Editorial Desk — Remote"
 phone = ""
 email = "hello@mialecozy.online"
 
-# Main Sections
-mainSections = ["posts"]
+[Author]
+name = "Miale Editorial"
+bio = "Interior stylist & home curation team sharing warm, tactile, budget-smart room ideas and tested home essentials."
+avatar = "images/author.png"
+twitter = "mialecozy"
 
 # Preloader
 [preloader]

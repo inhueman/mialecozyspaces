@@ -65,7 +65,7 @@
 {{- end -}}
 
 {{- /* BlogPosting schema for articles */ -}}
-{{- if and .IsPage (in site.Params.mainSections .Section) -}}
+{{- if and .IsPage (in (site.Params.mainSections | default (slice "posts")) .Section) -}}
   {{- $postImage := "" -}}
   {{- $imgSrc := .Params.image | default site.Params.image -}}
   {{- if $imgSrc -}}
