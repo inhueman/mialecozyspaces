@@ -1,0 +1,19 @@
+{{ define "main" }}
+
+<section class="section error">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 mx-auto text-center py-5">
+        <span class="eyebrow-tag">Page Not Found</span>
+        <h1 class="display-2 mt-3 mb-3">404</h1>
+        <p class="lead mb-4">The room or guide you were looking for may have moved or been reorganized.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="{{ site.BaseURL | relLangURL }}" class="btn btn-primary btn-lg">{{ i18n "back_to_home" }}</a>
+          <a href="{{ "posts/" | relLangURL }}" class="btn btn-outline-primary btn-lg">Browse All Guides</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ end }}

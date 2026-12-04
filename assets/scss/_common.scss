@@ -1,0 +1,45 @@
+/* Minimal Common Base (Overrides & Extensions live in custom.scss) */
+::selection {
+  background: var(--brand-accent);
+  color: #ffffff;
+}
+
+body {
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img {
+  vertical-align: middle;
+  border: 0;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--brand-accent);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+
+  &:hover {
+    color: var(--brand-accent-hover);
+  }
+}
+
+button, select {
+  cursor: pointer;
+}
+
+.section {
+  padding-top: 4.75rem;
+  padding-bottom: 4.75rem;
+
+  @media (max-width: 767px) {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+}
+
+.border-default {
+  border-color: var(--border-subtle) !important;
+}

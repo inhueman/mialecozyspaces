@@ -1,0 +1,15 @@
+{{ if site.Params.subscription.enable }}
+{{ with site.Params.subscription }}
+<div class="widget widget-newsletter">
+  <h3 class="widget-title">{{ i18n "newsletter" }}</h3>
+  <p class="small mb-3">{{ i18n "newsletter_content" }}</p>
+  <form class="js-newsletter-form"
+        {{ if .mailchimp_form_action }}action="{{ .mailchimp_form_action }}" method="post" target="_blank"{{ end }}>
+    <label for="sidebar-newsletter-email" class="visually-hidden">{{ i18n "email" }}</label>
+    <input id="sidebar-newsletter-email" type="email" class="form-control mb-2" placeholder="{{ i18n "email" }}" name="EMAIL" required>
+    <button type="submit" class="btn btn-accent w-100">{{ i18n "subscribe" }}</button>
+    <p class="newsletter-feedback small mt-2 mb-0" aria-live="polite"></p>
+  </form>
+</div>
+{{ end }}
+{{ end }}

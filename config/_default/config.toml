@@ -74,14 +74,9 @@ minifyJS = true
 gzip = true
 
 [imaging]
+quality = 82
 resampleFilter = "Lanczos"
 anchor = "Smart"
-
-[imaging.jpeg]
-quality = 82
-
-[imaging.webp]
-quality = 82
 
 [imaging.exif]
 includeFields = ""

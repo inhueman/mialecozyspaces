@@ -1,0 +1,46 @@
+{{ $logoPath := site.Params.logo }}
+{{ $logoDarkPath := site.Params.logo_dark }}
+{{ $logoWidth := replace (site.Params.logo_width | default "160px") "px" "x" }}
+{{ $logoDefaultWidth := 160 }}
+{{ $logoDefaultHeight := 24 }}
+
+{{ $lightLogo := "" }}
+{{ $lightLogoFallback := "" }}
+{{ if and $logoPath (fileExists (add "assets/" $logoPath)) }}
+  {{ $logo := resources.Get $logoPath }}
+  {{ $ext := path.Ext $logo }}
+  {{ if or (eq $ext ".svg") (eq $ext ".gif") }}
+    {{ $lightLogo = $logo.RelPermalink }}
+  {{ else }}
+    {{ $resizedWebp := $logo.Resize (add (string $logoWidth) " webp q90") }}
+    {{ $resizedFallback := $logo.Resize (string $logoWidth) }}
+    {{ $lightLogo = $resizedWebp.RelPermalink }}
+    {{ $lightLogoFallback = $resizedFallback.RelPermalink }}
+    {{ $logoDefaultWidth = $resizedFallback.Width }}
+    {{ $logoDefaultHeight = $resizedFallback.Height }}
+  {{ end }}
+{{ end }}
+
+{{ $darkLogo := "" }}
+{{ $darkLogoFallback := "" }}
+{{ if and $logoDarkPath (fileExists (add "assets/" $logoDarkPath)) }}
+  {{ $logoD := resources.Get $logoDarkPath }}
+  {{ $extD := path.Ext $logoD }}
+  {{ if or (eq $extD ".svg") (eq $extD ".gif") }}
+    {{ $darkLogo = $logoD.RelPermalink }}
+  {{ else }}
+    {{ $resizedDarkWebp := $logoD.Resize (add (string $logoWidth) " webp q90") }}
+    {{ $resizedDarkFallback := $logoD.Resize (string $logoWidth) }}
+    {{ $darkLogo = $resizedDarkWebp.RelPermalink }}
+    {{ $darkLogoFallback = $resizedDarkFallback.RelPermalink }}
+  {{ end }}
+{{ end }}
+
+{{ if and $lightLogo $darkLogo }}
+  <img loading="eager" fetchpriority="high" decoding="async" class="brand-logo only-light" width="{{ $logoDefaultWidth }}" height="{{ $logoDefaultHeight }}" src="{{ $lightLogo }}" alt="{{ site.Title }}" onerror="this.onerror=null;this.src='{{ $lightLogoFallback }}'">
+  <img loading="eager" fetchpriority="high" decoding="async" class="brand-logo only-dark" width="{{ $logoDefaultWidth }}" height="{{ $logoDefaultHeight }}" src="{{ $darkLogo }}" alt="{{ site.Title }}" onerror="this.onerror=null;this.src='{{ $darkLogoFallback }}'">
+{{ else if $lightLogo }}
+  <img loading="eager" fetchpriority="high" decoding="async" class="brand-logo" width="{{ $logoDefaultWidth }}" height="{{ $logoDefaultHeight }}" src="{{ $lightLogo }}" alt="{{ site.Title }}" onerror="this.onerror=null;this.src='{{ $lightLogoFallback }}'">
+{{ else }}
+  <span class="brand-wordmark">{{ site.Params.logo_text | default site.Title }}</span>
+{{ end }}

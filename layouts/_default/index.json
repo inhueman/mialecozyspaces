@@ -1,0 +1,28 @@
+{{ $items := slice }}
+{{ range (where site.RegularPages "Section" "in" site.Params.mainSections) }}
+  {{ $imgURL := "" }}
+  {{ with .Params.image }}
+    {{ if fileExists (add "assets/" .) }}
+      {{ $imgRes := resources.Get . }}
+      {{ $imgURL = ($imgRes.Fill "540x360 Smart webp q82").RelPermalink }}
+    {{ else }}
+      {{ $imgURL = . | relURL }}
+    {{ end }}
+  {{ end }}
+  {{ $cat := "" }}
+  {{ with .Params.categories }}
+    {{ range first 1 . }}
+      {{ $cat = . }}
+    {{ end }}
+  {{ end }}
+  {{ $items = $items | append (dict
+    "title" .Title
+    "date" (.Date.Format "Jan 2, 2006")
+    "image" $imgURL
+    "categories" $cat
+    "tags" (.Params.tags | default slice)
+    "contents" (.Plain | truncate 2000)
+    "permalink" .RelPermalink
+  ) }}
+{{ end }}
+{{ $items | jsonify }}

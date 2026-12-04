@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "en-US" }}"
+      class="{{ if eq site.Params.theme_default "dark" }}dark{{ end }}">
+<head>
+  {{- partial "essentials/meta.html" . -}}
+  {{- partial "essentials/head.html" . -}}
+</head>
+<body class="{{ if eq site.Params.theme_default "dark" }}dark{{ end }}">
+  <a class="skip-to-content" href="#main-content">Skip to main content</a>
+  <div id="reading-progress-bar" aria-hidden="true"></div>
+
+  {{- if hugo.IsProduction -}}
+    {{- with site.Params.google_tag_manager -}}
+      {{- partialCached "datasets/gtm-noscript.html" (dict "ID" . "Site" site) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- partial "essentials/header.html" . -}}
+
+  <main id="main-content" tabindex="-1">
+    {{- block "main" . }}{{ end -}}
+  </main>
+
+  {{- partial "essentials/footer.html" . -}}
+
+  {{- if hugo.IsProduction -}}
+    {{- partialCached "essentials/script.html" . -}}
+  {{- else -}}
+    {{- partial "essentials/script.html" . -}}
+  {{- end -}}
+</body>
+</html>

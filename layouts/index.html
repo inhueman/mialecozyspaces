@@ -1,0 +1,279 @@
+{{ define "main" }}
+
+{{ $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+
+<!-- Editorial Split Hero -->
+<section class="hero-editorial">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="eyebrow-tag">Interior Spaces &amp; Curated Home Finds</span>
+        <h1 class="hero-headline mt-3 mb-4">Warm, lived-in rooms crafted for everyday calm.</h1>
+        <p class="hero-lead mb-4">
+          Practical room guides, tactile texture pairings, small-space storage strategies, and vetted home pieces that earn their keep.
+        </p>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a href="{{ "posts/" | relLangURL }}" class="btn btn-primary btn-lg">Explore Room Guides</a>
+          <a href="{{ "shop/" | relLangURL }}" class="btn btn-outline-primary btn-lg">Shop Curated Picks</a>
+        </div>
+        <div class="hero-trust-strip d-flex flex-wrap align-items-center gap-4 pt-3">
+          <div>
+            <span class="trust-stat">{{ len $posts }}</span>
+            <span class="trust-label">In-Depth Guides</span>
+          </div>
+          <div class="trust-divider" aria-hidden="true"></div>
+          <div>
+            <span class="trust-stat">{{ len site.Data.curated_finds.items }}</span>
+            <span class="trust-label">Vetted Home Finds</span>
+          </div>
+          <div class="trust-divider" aria-hidden="true"></div>
+          <div>
+            <span class="trust-stat">100%</span>
+            <span class="trust-label">Reader-First Picks</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="hero-slider-frame">
+          <div class="banner-slider">
+            {{ range $idx, $post := first 4 $posts }}
+            <div class="hero-slide">
+              <div class="hero-slide-media">
+                {{ $prio := cond (eq $idx 0) "high" "low" }}
+                <a href="{{ $post.RelPermalink }}" tabindex="-1">
+                  {{ partial "images/image.html" (dict "Src" $post.Params.image "Class" "w-100 hero-slide-img" "Size" "900x620" "Alt" $post.Title "Priority" $prio) }}
+                </a>
+                <div class="hero-slide-overlay">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    {{ with $post.Params.categories }}
+                      {{ range first 1 . }}
+                      <span class="hero-cat-pill">{{ . }}</span>
+                      {{ end }}
+                    {{ end }}
+                    <span class="hero-read-pill">{{ $post.ReadingTime }} min read</span>
+                  </div>
+                  <h2 class="hero-slide-title mb-2">
+                    <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
+                  </h2>
+                  <p class="hero-slide-excerpt mb-3 d-none d-sm-block">{{ $post.Description | default ($post.Summary | plainify) | truncate 115 }}</p>
+                  <a href="{{ $post.RelPermalink }}" class="hero-slide-cta">
+                    Read the Guide <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Browse by Room / Space Strip -->
+<section class="spaces-strip">
+  <div class="container">
+    <div class="spaces-strip-inner d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <span class="spaces-label text-uppercase fw-semibold">Browse by Space</span>
+      <div class="spaces-pills d-flex flex-wrap gap-2">
+        {{ range $name, $items := site.Taxonomies.categories }}
+          {{ if $name }}
+          <a href="{{ .Page.RelPermalink }}" class="space-pill">
+            <span>{{ .Page.Title }}</span>
+            <span class="space-count">{{ len $items }}</span>
+          </a>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Curated Affiliate Finds Showcase -->
+{{ with site.Data.curated_finds.items }}
+<section class="section curated-shop-section">
+  <div class="container">
+    <div class="section-header d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-5 gap-3">
+      <div>
+        <span class="eyebrow-tag">Shop the Spaces</span>
+        <h2 class="section-display-title mt-2 mb-1">Curated Home &amp; Decor Picks</h2>
+        <p class="section-subtitle mb-0">Tactile textiles, warm ambient lighting, and space-saving pieces we genuinely recommend.</p>
+      </div>
+      <div class="text-md-end">
+        <a href="{{ "shop/" | relLangURL }}" class="editorial-link">
+          View All {{ len . }} Curated Finds <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+        </a>
+        <div class="affiliate-micro-note mt-1">Contains affiliate links &middot; <a href="{{ "privacy-policy/" | relLangURL }}">Disclosure</a></div>
+      </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+      {{ range first 4 . }}
+      <div class="col">
+        <article class="affiliate-card h-100">
+          <div class="affiliate-card-media">
+            <span class="affiliate-badge">{{ .badge }}</span>
+            {{ partial "images/image.html" (dict "Src" .image "Class" "w-100" "Size" "480x340" "Alt" .title) }}
+          </div>
+          <div class="affiliate-card-body">
+            <div class="affiliate-card-meta d-flex align-items-center justify-content-between mb-2">
+              <span class="room-tag">{{ .room }}</span>
+              <span class="price-tag">{{ .price }}</span>
+            </div>
+            <h3 class="affiliate-card-title mb-2">{{ .title }}</h3>
+            <p class="affiliate-card-summary mb-3">{{ .summary }}</p>
+            <div class="affiliate-card-footer mt-auto pt-3 d-flex align-items-center justify-content-between">
+              <span class="retailer-name">{{ .retailer }}</span>
+              <a href="{{ .url }}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-sm btn-accent">
+                Check Price <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<!-- Editor's Favorites -->
+{{ $popular := where $posts "Params.popular" "in" (slice true "true") }}
+{{ if gt (len $popular) 0 }}
+<section class="section editors-favorites-section">
+  <div class="container">
+    <div class="section-header d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-5 gap-3">
+      <div>
+        <span class="eyebrow-tag">Reader Favorites</span>
+        <h2 class="section-display-title mt-2 mb-0">{{ i18n "popular_posts" }}</h2>
+      </div>
+      <a href="{{ "posts/" | relLangURL }}" class="editorial-link">
+        All Interior Articles <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      {{ range first 1 $popular }}
+      <div class="col-lg-7">
+        <article class="featured-story-card h-100">
+          <a href="{{ .RelPermalink }}" class="featured-story-media">
+            {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 h-100" "Size" "820x560" "Alt" .Title) }}
+            {{ with .Params.categories }}
+              {{ range first 1 . }}
+              <span class="badge-overlay">{{ . }}</span>
+              {{ end }}
+            {{ end }}
+          </a>
+          <div class="featured-story-body">
+            <div class="story-meta mb-2">
+              <span><i class="fas fa-calendar-alt me-1" aria-hidden="true"></i>{{ .Date.Format "Jan 2, 2006" }}</span>
+              <span>&middot;</span>
+              <span><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
+            </div>
+            <h3 class="featured-story-title mb-3">
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h3>
+            <p class="featured-story-excerpt mb-4">{{ .Description | default (.Summary | plainify) | truncate 165 }}</p>
+            <a href="{{ .RelPermalink }}" class="continue-reading-link">
+              Read Full Guide <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+      {{ end }}
+
+      <div class="col-lg-5 d-flex flex-column gap-4">
+        {{ range first 3 (after 1 $popular) }}
+        <article class="compact-story-card flex-grow-1">
+          <div class="row g-0 h-100 align-items-center">
+            <div class="col-4 col-sm-4 h-100">
+              <a href="{{ .RelPermalink }}" class="compact-story-img-wrap">
+                {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 h-100" "Size" "280x260" "Alt" .Title) }}
+              </a>
+            </div>
+            <div class="col-8 col-sm-8">
+              <div class="compact-story-body">
+                {{ with .Params.categories }}
+                  {{ range first 1 . }}
+                  <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="compact-cat-link">{{ . }}</a>
+                  {{ end }}
+                {{ end }}
+                <h3 class="compact-story-title mt-1 mb-2">
+                  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                </h3>
+                <span class="compact-read-time"><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<!-- Latest Journal Articles -->
+<section class="section latest-post staggered-grid-wrapper">
+  <div class="container">
+    <div class="section-header d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-5 gap-3">
+      <div>
+        <span class="eyebrow-tag">Fresh Inspiration</span>
+        <h2 class="section-display-title mt-2 mb-0">{{ i18n "latest_posts" }}</h2>
+      </div>
+      <span class="small text-muted">Thoughtful tips for every square foot</span>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 staggered-grid">
+      {{ $paginator := .Paginate $posts }}
+      {{ with $paginator }}
+        {{ range .Pages }}
+          <div class="col">
+            {{ .Render "post" }}
+          </div>
+        {{ end }}
+      {{ end }}
+    </div>
+
+    {{ if .Paginator }}
+      {{ if gt .Paginator.TotalPages 1 }}
+      <div class="mt-5">
+        {{ partial "components/custom-pagination.html" . }}
+      </div>
+      {{ end }}
+    {{ end }}
+  </div>
+</section>
+
+<!-- Editorial Newsletter Banner -->
+{{ with site.Params.subscription }}
+{{ if .enable }}
+<section class="section pt-0">
+  <div class="container">
+    <div class="dispatch-banner">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="eyebrow-tag">The Cozy Dispatch</span>
+          <h2 class="section-display-title mt-2 mb-2">Weekly room styling notes &amp; vetted home finds.</h2>
+          <p class="mb-0 dispatch-subtext">One thoughtful email every Sunday—never spam. Unsubscribe anytime.</p>
+        </div>
+        <div class="col-lg-5">
+          <form class="newsletter-form js-newsletter-form"
+                {{ if .mailchimp_form_action }}action="{{ .mailchimp_form_action }}" method="post" target="_blank"{{ end }}>
+            <div class="newsletter-input-group">
+              <label for="home-newsletter-email" class="visually-hidden">{{ i18n "email" }}</label>
+              <input id="home-newsletter-email" class="form-control" placeholder="Enter your email address" type="email" name="EMAIL" required>
+              <button type="submit" class="btn btn-accent">Join Free</button>
+            </div>
+            <p class="newsletter-feedback small mt-2 mb-0" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}
+
+{{ end }}

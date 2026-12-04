@@ -1,0 +1,45 @@
+{{/* Inline Affiliate Product Recommendation Card Shortcode */}}
+{{- $id := .Get "id" -}}
+{{- $item := dict -}}
+{{- if $id -}}
+  {{- range site.Data.curated_finds.items -}}
+    {{- if eq .id $id -}}
+      {{- $item = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $title := .Get "title" | default ($item.title | default "") -}}
+{{- $price := .Get "price" | default ($item.price | default "") -}}
+{{- $retailer := .Get "retailer" | default ($item.retailer | default "Retailer") -}}
+{{- $badge := .Get "badge" | default ($item.badge | default "Editor's Pick") -}}
+{{- $url := .Get "url" | default ($item.url | default "#") -}}
+{{- $image := .Get "image" | default ($item.image | default "") -}}
+{{- $summary := .Get "summary" | default ($item.summary | default "") -}}
+{{- $room := .Get "room" | default ($item.room | default "") -}}
+
+<div class="shortcode-affiliate-card my-4">
+  <div class="row g-3 align-items-center">
+    {{ if $image }}
+    <div class="col-sm-4">
+      <div class="shortcode-affiliate-media">
+        {{ partial "images/image.html" (dict "Src" $image "Class" "w-100 rounded-3" "Size" "360x260" "Alt" $title) }}
+      </div>
+    </div>
+    {{ end }}
+    <div class="{{ if $image }}col-sm-8{{ else }}col-12{{ end }}">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+        <span class="affiliate-badge-inline">{{ $badge }}{{ with $room }} &middot; {{ . }}{{ end }}</span>
+        {{ with $price }}<span class="price-tag">{{ . }}</span>{{ end }}
+      </div>
+      <h4 class="h5 mb-2">{{ $title }}</h4>
+      {{ with $summary }}<p class="small mb-3">{{ . | markdownify }}</p>{{ end }}
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <span class="small text-muted">Available via <strong>{{ $retailer }}</strong></span>
+        <a href="{{ $url }}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-sm btn-accent">
+          Check Price <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

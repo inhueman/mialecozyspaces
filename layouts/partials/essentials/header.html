@@ -1,0 +1,133 @@
+<header class="{{ if site.Params.navbar_fixed }}sticky-top{{ end }} navigation d-flex align-items-center">
+  <div class="container">
+    <div class="nav-shell d-flex align-items-center justify-content-between position-relative">
+      <!-- Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="{{ site.BaseURL | relLangURL }}" aria-label="{{ site.Title }} Home">
+        {{ partial "images/logo.html" . }}
+      </a>
+
+      <!-- Desktop Primary Navigation -->
+      <nav class="navbar navbar-expand-lg navbar-light navbar-web p-0 d-none d-lg-flex" aria-label="Primary Navigation">
+        <ul class="navbar-nav align-items-center gap-1">
+          {{ $currentPage := . }}
+          {{ range site.Menus.main }}
+            {{ $menuURL := .URL | absLangURL }}
+            {{ $pageURL := $currentPage.Permalink | absLangURL }}
+            {{ $active := eq $menuURL $pageURL }}
+            {{ if .HasChildren }}
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  {{ .Name }}
+                </a>
+                <ul class="dropdown-menu">
+                  {{ range .Children }}
+                    {{ $childURL := .URL | absLangURL }}
+                    {{ $childActive := eq $childURL $pageURL }}
+                    <li>
+                      <a class="dropdown-item {{ if $childActive }}active{{ end }}"
+                         href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+                    </li>
+                  {{ end }}
+                </ul>
+              </li>
+            {{ else }}
+              <li class="nav-item {{ if $active }}active{{ end }}">
+                <a class="nav-link {{ if $active }}active{{ end }}"
+                   {{ if findRE `^http` .URL }}target="_blank" rel="noopener noreferrer"{{ end }}
+                   href="{{ if findRE `^http` .URL }}{{ .URL }}{{ else }}{{ .URL | relLangURL }}{{ end }}">
+                  {{ .Name }}
+                </a>
+              </li>
+            {{ end }}
+          {{ end }}
+        </ul>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="nav-utilities d-flex align-items-center gap-2 gap-md-3">
+        {{ if site.Params.theme_switcher }}
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Switch light or dark theme">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        {{ end }}
+
+        {{ if site.Params.search }}
+        <div class="search">
+          <button id="searchOpen" type="button" aria-label="Open search" class="search-btn">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <span class="d-none d-xl-inline ms-1">Search</span>
+          </button>
+          <div class="search-wrapper" role="dialog" aria-modal="true" aria-label="Search Miale Cozy Spaces">
+            <form action="{{ "search/" | relLangURL }}" class="h-100 d-flex align-items-center container position-relative">
+              <i class="fas fa-search search-input-icon" aria-hidden="true"></i>
+              <input class="search-box" id="search-query" name="s" type="search" placeholder="{{ i18n "search_placeholder" }}" aria-label="Search articles and room guides" autocomplete="off">
+              <button id="searchClose" type="button" class="search-close" aria-label="Close search">
+                <i class="fas fa-times" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        {{ end }}
+
+        <a href="{{ "shop/" | relLangURL }}" class="btn btn-sm btn-accent d-none d-md-inline-flex align-items-center gap-1">
+          <span>Shop Picks</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button class="btn-icon d-lg-none menu-bar" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileDrawer" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileDrawer" aria-labelledby="mobileDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <span id="mobileDrawerLabel" class="offcanvas-title fw-semibold">{{ site.Title }}</span>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list list-unstyled mb-4">
+          {{ $currentPage := . }}
+          {{ range site.Menus.offcanvas }}
+            {{ if .HasChildren }}
+              <li class="mobile-nav-group mb-3">
+                <span class="mobile-nav-label">{{ .Name }}</span>
+                <ul class="list-unstyled ps-3 mt-2 d-flex flex-column gap-2">
+                  {{ range .Children }}
+                    <li>
+                      <a class="mobile-nav-link" href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+                    </li>
+                  {{ end }}
+                </ul>
+              </li>
+            {{ else }}
+              <li class="mb-2">
+                <a class="mobile-nav-link mobile-nav-top" href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+              </li>
+            {{ end }}
+          {{ end }}
+        </ul>
+      </nav>
+
+      <div class="mobile-drawer-footer pt-3 border-top">
+        <p class="small text-muted mb-3">{{ site.Params.tagline }}</p>
+        <div class="d-flex flex-wrap gap-2">
+          {{ range site.Params.social }}
+            <a href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="{{ .name }}">
+              <i class="{{ .icon }}" aria-hidden="true"></i>
+            </a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

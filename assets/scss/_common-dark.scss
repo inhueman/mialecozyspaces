@@ -1,0 +1,20 @@
+/* Light / Dark Theme Surface Helpers */
+body {
+  .only-dark {
+    display: none;
+  }
+
+  .only-light {
+    display: inline-block;
+  }
+
+  &.dark {
+    .only-light {
+      display: none;
+    }
+
+    .only-dark {
+      display: inline-block;
+    }
+  }
+}

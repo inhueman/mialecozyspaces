@@ -1,0 +1,297 @@
+{{ define "main" }}
+{{ $page := . }}
+{{ if .IsPage }}
+  {{ $section := .Section }}
+  {{ if in site.Params.mainSections $section }}
+    <article class="single-article-page">
+      <!-- Article Header -->
+      <section class="article-hero pt-5 pb-4">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-10 mx-auto">
+              <nav aria-label="Breadcrumb" class="mb-3">
+                <ol class="breadcrumb-trail list-unstyled d-flex flex-wrap gap-2 small mb-0">
+                  <li><a href="{{ site.BaseURL | relLangURL }}">Home</a></li>
+                  <li aria-hidden="true">/</li>
+                  {{ with .Params.categories }}
+                    {{ range first 1 . }}
+                      {{ if . }}
+                      <li><a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/">{{ . }}</a></li>
+                      <li aria-hidden="true">/</li>
+                      {{ end }}
+                    {{ end }}
+                  {{ end }}
+                  <li aria-current="page">{{ .Title }}</li>
+                </ol>
+              </nav>
+
+              <div class="article-meta-row d-flex flex-wrap align-items-center gap-3 mb-3">
+                {{ with .Params.categories }}
+                  {{ range . }}
+                    {{ if . }}
+                    <a class="category-badge" href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/">{{ . }}</a>
+                    {{ end }}
+                  {{ end }}
+                {{ end }}
+                <span class="meta-item"><i class="fas fa-calendar-alt me-1" aria-hidden="true"></i><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span>
+                {{ if gt .Lastmod.Unix .Date.Unix }}
+                <span class="meta-item"><i class="fas fa-sync-alt me-1" aria-hidden="true"></i>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>
+                {{ end }}
+                <span class="meta-item"><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
+              </div>
+
+              <h1 class="article-hero-title mb-3">{{ $page.Title }}</h1>
+              {{ with $page.Description }}
+              <p class="article-hero-lead mb-4">{{ . }}</p>
+              {{ end }}
+
+              <!-- FTC Affiliate Disclosure Notice -->
+              <div class="affiliate-disclosure-banner mb-4">
+                <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
+                <span>{{ site.Params.affiliate_disclosure }} <a href="{{ "privacy-policy/" | relLangURL }}">Full disclosure</a>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Article + Sidebar -->
+      <section class="pb-5">
+        <div class="container">
+          <div class="row g-5">
+            <div class="col-lg-8">
+              {{ if $page.Params.image }}
+              <figure class="article-featured-figure mb-4">
+                {{ partial "images/image.html" (dict "Src" $page.Params.image "Class" "w-100 rounded-4" "Size" "960x620" "Alt" $page.Title "Priority" "high") }}
+              </figure>
+              {{ end }}
+
+              <!-- Table of Contents -->
+              {{ if and (gt (len .TableOfContents) 80) (ne .Params.toc false) }}
+              <aside class="toc-box mb-4" aria-label="Table of Contents">
+                <details open>
+                  <summary class="toc-title">
+                    <span><i class="fas fa-list-ul me-2" aria-hidden="true"></i>In This Guide</span>
+                    <i class="fas fa-chevron-down toc-chevron" aria-hidden="true"></i>
+                  </summary>
+                  <div class="toc-nav mt-3">
+                    {{ .TableOfContents }}
+                  </div>
+                </details>
+              </aside>
+              {{ end }}
+
+              <!-- Article Body -->
+              <div class="content article-content">
+                {{ .Content }}
+              </div>
+
+              <!-- Featured Curated Finds for This Article -->
+              {{ with .Params.featured_finds }}
+              {{ $ids := . }}
+              <section class="article-shop-box mt-5" aria-labelledby="shop-space-title">
+                <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+                  <div>
+                    <span class="eyebrow-tag">Curated Picks</span>
+                    <h2 id="shop-space-title" class="h3 mt-1 mb-0">Shop This Look</h2>
+                  </div>
+                  <span class="small text-muted">Affiliate links &middot; Vetted pieces</span>
+                </div>
+                <div class="row row-cols-1 row-cols-md-2 g-3">
+                  {{ range site.Data.curated_finds.items }}
+                    {{ if in $ids .id }}
+                    <div class="col">
+                      <div class="inline-pick-card h-100">
+                        <div class="inline-pick-top d-flex align-items-start justify-content-between gap-2 mb-2">
+                          <span class="room-tag">{{ .badge }}</span>
+                          <span class="price-tag">{{ .price }}</span>
+                        </div>
+                        <h3 class="h6 mb-1">{{ .title }}</h3>
+                        <p class="small text-muted mb-3">{{ .summary }}</p>
+                        <div class="d-flex align-items-center justify-content-between mt-auto">
+                          <span class="small fw-medium">{{ .retailer }}</span>
+                          <a href="{{ .url }}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-sm btn-accent">
+                            Shop Now <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                    {{ end }}
+                  {{ end }}
+                </div>
+              </section>
+              {{ end }}
+
+              <!-- Optional FAQ Section -->
+              {{ with .Params.faq }}
+              <section class="article-faq mt-5" aria-labelledby="faq-heading">
+                <h2 id="faq-heading" class="h3 mb-3">Frequently Asked Questions</h2>
+                <div class="faq-list d-flex flex-column gap-3">
+                  {{ range . }}
+                  <details class="faq-item">
+                    <summary class="faq-question">{{ .question }}</summary>
+                    <p class="faq-answer mb-0 mt-2">{{ .answer }}</p>
+                  </details>
+                  {{ end }}
+                </div>
+              </section>
+              {{ end }}
+
+              <!-- Topic Tags -->
+              {{ with .GetTerms "tags" }}
+              <div class="article-tags-row mt-5 pt-4 border-top border-default">
+                <span class="small fw-semibold text-uppercase me-2">Topics:</span>
+                <ul class="tags d-inline-flex flex-wrap gap-2 list-unstyled mb-0">
+                  {{ range . }}
+                    <li><a href="{{ .Permalink }}">#{{ .LinkTitle }}</a></li>
+                  {{ end }}
+                </ul>
+              </div>
+              {{ end }}
+
+              <!-- Share Section (Pinterest-first for Home Decor) -->
+              <div class="share-section my-5">
+                <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                  <div>
+                    <h2 class="h5 mb-1">Save or Share This Guide</h2>
+                    <p class="small text-muted mb-0">Pin to your room inspiration board or share with a friend.</p>
+                  </div>
+                  <ul class="social-share-buttons d-flex flex-wrap gap-2 list-unstyled mb-0">
+                    {{ $url := .Permalink | absLangURL }}
+                    {{ $imgUrl := "" }}
+                    {{ with .Params.image }}
+                      {{ $imgUrl = . | absURL }}
+                    {{ end }}
+                    <li>
+                      <a href="https://pinterest.com/pin/create/button/?url={{ $url }}&amp;media={{ $imgUrl }}&amp;description={{ .Title | urlquery }}"
+                         class="social-button pinterest" target="_blank" rel="noopener noreferrer" aria-label="Pin on Pinterest">
+                        <i class="fab fa-pinterest-p" aria-hidden="true"></i><span>Pin It</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://twitter.com/intent/tweet/?text={{ .Title | urlquery }}&amp;url={{ $url }}"
+                         class="social-button twitter" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+                        <i class="fab fa-twitter" aria-hidden="true"></i><span>Share</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="https://facebook.com/sharer/sharer.php?u={{ $url }}"
+                         class="social-button facebook" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">
+                        <i class="fab fa-facebook-f" aria-hidden="true"></i><span>Facebook</span>
+                      </a>
+                    </li>
+                    <li>
+                      <button type="button" class="social-button copy-link js-copy-link" data-url="{{ $url }}" aria-label="Copy article link">
+                        <i class="fas fa-link" aria-hidden="true"></i><span>Copy Link</span>
+                      </button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Author E-E-A-T Card -->
+              <div class="author-eeat-box mb-5">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                  {{ with site.Params.Author.avatar }}
+                  <div class="author-avatar-wrap flex-shrink-0">
+                    {{ partial "images/image.html" (dict "Src" . "Class" "rounded-circle" "Size" "84x84" "Alt" (site.Params.Author.name | default site.Title)) }}
+                  </div>
+                  {{ end }}
+                  <div>
+                    <span class="eyebrow-tag">Written by</span>
+                    <h2 class="h5 mt-1 mb-1">{{ .Params.author | default site.Params.Author.name | default site.Title }}</h2>
+                    <p class="small mb-2">{{ site.Params.Author.bio }}</p>
+                    <a href="{{ "about/" | relLangURL }}" class="small fw-semibold">About our editorial &amp; testing process &rarr;</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Related Articles -->
+              {{ $related := site.RegularPages.Related $page | first 3 }}
+              {{ if lt (len $related) 1 }}
+                {{ $related = (where site.RegularPages "Section" "in" site.Params.mainSections) | symdiff (slice $page) | first 3 }}
+              {{ end }}
+              {{ if gt (len $related) 0 }}
+              <section class="related-posts" aria-labelledby="related-posts-title">
+                <h2 id="related-posts-title" class="h3 mb-4">More Cozy Room Guides</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                  {{ range $related }}
+                  <div class="col">
+                    {{ .Render "post" }}
+                  </div>
+                  {{ end }}
+                </div>
+              </section>
+              {{ end }}
+
+              <!-- Previous / Next Navigation -->
+              <nav class="post-navigation" aria-label="Article navigation">
+                <div class="nav-links prev">
+                  {{ with .PrevInSection }}
+                    <span><i class="fas fa-arrow-left me-1" aria-hidden="true"></i>{{ i18n "prev_post" }}</span>
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                  {{ end }}
+                </div>
+                <div class="nav-links next">
+                  {{ with .NextInSection }}
+                    <span>{{ i18n "next_post" }}<i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></span>
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                  {{ end }}
+                </div>
+              </nav>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="col-lg-4" aria-label="Sidebar">
+              <div class="sidebar-sticky">
+                {{ $widget := site.Params.widgets.sidebar | default slice }}
+                {{ if $widget }}
+                  {{ partial "widgets/widget-wrapper" (dict "Widgets" $widget "Page" . "Site" site) }}
+                {{ end }}
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </article>
+  {{ else }}
+    <!-- Standard Static Page (About, Privacy, Elements, etc.) -->
+    <section class="page-hero-band">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 mx-auto">
+            <nav aria-label="Breadcrumb" class="mb-3">
+              <ol class="breadcrumb-trail list-unstyled d-flex flex-wrap gap-2 small mb-0">
+                <li><a href="{{ site.BaseURL | relLangURL }}">Home</a></li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page">{{ .Title }}</li>
+              </ol>
+            </nav>
+            <h1 class="page-hero-title mb-2">{{ .Title }}</h1>
+            {{ with .Description }}
+            <p class="page-hero-desc mb-0">{{ . }}</p>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-10 mx-auto">
+            {{ if .Params.image }}
+            <div class="mb-5 text-center">
+              {{ partial "images/image.html" (dict "Src" .Params.image "Class" "rounded-4 shadow-sm" "Size" "320x320" "Alt" .Title) }}
+            </div>
+            {{ end }}
+            <div class="content article-content">
+              {{ .Content }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  {{ end }}
+{{ end }}
+{{ end }}

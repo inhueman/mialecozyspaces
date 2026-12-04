@@ -1,0 +1,44 @@
+{{/* Affiliate Comparison Table Shortcode: {{< comparison-table ids="linen-throw,brass-table-lamp" title="Quick Comparison" >}} */}}
+{{- $rawIds := .Get "ids" | default "" -}}
+{{- $ids := split $rawIds "," -}}
+{{- $heading := .Get "title" | default "Editor's Quick Comparison" -}}
+
+<div class="comparison-table-wrap my-4">
+  <div class="comparison-table-header d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h4 class="h5 mb-0">{{ $heading }}</h4>
+    <span class="small text-muted">Affiliate links &middot; Prices may vary</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table comparison-table align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">Curated Piece</th>
+          <th scope="col">Best For</th>
+          <th scope="col">Retailer</th>
+          <th scope="col">Est. Price</th>
+          <th scope="col" class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range site.Data.curated_finds.items }}
+          {{ if or (eq $rawIds "") (in $ids .id) }}
+          <tr>
+            <td>
+              <strong class="d-block comparison-item-title">{{ .title }}</strong>
+              <span class="comparison-badge-sm">{{ .badge }}</span>
+            </td>
+            <td>{{ .room }} &middot; {{ .category }}</td>
+            <td>{{ .retailer }}</td>
+            <td class="fw-semibold">{{ .price }}</td>
+            <td class="text-end">
+              <a href="{{ .url }}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-sm btn-accent text-nowrap">
+                Check Price <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+              </a>
+            </td>
+          </tr>
+          {{ end }}
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</div>

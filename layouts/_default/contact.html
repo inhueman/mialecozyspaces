@@ -1,0 +1,93 @@
+{{ define "main" }}
+
+<section class="page-hero-band">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-10 mx-auto">
+        <nav aria-label="Breadcrumb" class="mb-3">
+          <ol class="breadcrumb-trail list-unstyled d-flex flex-wrap gap-2 small mb-0">
+            <li><a href="{{ site.BaseURL | relLangURL }}">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">{{ .Title }}</li>
+          </ol>
+        </nav>
+        <span class="eyebrow-tag">Collaborations &amp; Inquiries</span>
+        <h1 class="page-hero-title mt-2 mb-2">{{ .Title }}</h1>
+        <p class="page-hero-desc mb-0">{{ .Description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <div class="widget h-100">
+          <h2 class="h4 mb-3">Let's Connect</h2>
+          <div class="mb-4">{{ .Content }}</div>
+          {{ with site.Params }}
+          <ul class="list-unstyled d-flex flex-column gap-3 mb-4">
+            {{ with .email }}
+            <li>
+              <span class="d-block small text-uppercase fw-semibold text-muted">Email</span>
+              <a href="mailto:{{ . }}" class="fw-medium">{{ . }}</a>
+            </li>
+            {{ end }}
+            {{ with .address }}
+            <li>
+              <span class="d-block small text-uppercase fw-semibold text-muted">Studio</span>
+              <span>{{ . }}</span>
+            </li>
+            {{ end }}
+          </ul>
+          {{ end }}
+          <div class="pt-3 border-top border-default">
+            <span class="d-block small text-uppercase fw-semibold text-muted mb-2">Social Channels</span>
+            <ul class="list-inline social-links-icon mb-0">
+              {{ range site.Params.social }}
+              <li class="list-inline-item">
+                <a href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}">
+                  <i class="{{ .icon }}" aria-hidden="true"></i>
+                </a>
+              </li>
+              {{ end }}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="widget">
+          <h2 class="h4 mb-4">{{ i18n "get_in_touch" }}</h2>
+          <form class="js-contact-form" {{ if and site.Params.contact_form_action (ne site.Params.contact_form_action "#") }}action="{{ site.Params.contact_form_action | safeURL }}" method="post"{{ end }}>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="contact-name" class="form-label small fw-semibold">{{ i18n "name" }}</label>
+                <input id="contact-name" type="text" class="form-control" placeholder="Your name" name="name" required>
+              </div>
+              <div class="col-md-6">
+                <label for="contact-email" class="form-label small fw-semibold">{{ i18n "email" }}</label>
+                <input id="contact-email" type="email" class="form-control" placeholder="you@example.com" name="email" required>
+              </div>
+              <div class="col-12">
+                <label for="contact-subject" class="form-label small fw-semibold">Topic</label>
+                <input id="contact-subject" type="text" class="form-control" placeholder="Brand partnership, product review, or room question" name="subject">
+              </div>
+              <div class="col-12">
+                <label for="contact-message" class="form-label small fw-semibold">Message</label>
+                <textarea id="contact-message" rows="6" class="form-control" placeholder="{{ i18n "message" }}" name="message" required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary btn-lg">{{ i18n "submit" }}</button>
+                <p class="contact-feedback small mt-3 mb-0" aria-live="polite"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{ end }}

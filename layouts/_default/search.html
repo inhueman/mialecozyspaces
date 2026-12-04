@@ -1,0 +1,56 @@
+{{ define "main" }}
+
+<section class="page-hero-band">
+  <div class="container">
+    <span class="eyebrow-tag">Site Search</span>
+    <h1 class="page-hero-title mt-2 mb-3">
+      {{ i18n "search_for" }} <mark id="search-term-display"></mark>
+    </h1>
+    <form action="{{ "search/" | relLangURL }}" class="search-page-form mt-4">
+      <div class="input-group input-group-lg">
+        <label for="page-search-input" class="visually-hidden">Search</label>
+        <input id="page-search-input" type="search" name="s" class="form-control" placeholder="{{ i18n "search_placeholder" }}">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="search-results"></div>
+
+    <script id="search-result-template" type="text/x-js-template">
+      <div class="col">
+        <article class="card post-card border-0 h-100">
+          <div class="card-img-wrapper">
+            ${ isset categories }<span class="badge-overlay">${categories}</span>${ end }
+            <a href="${link}" class="d-block overflow-hidden">
+              <img src="${image}" alt="${title}" class="w-100 card-photo" loading="lazy">
+            </a>
+          </div>
+          <div class="card-body">
+            <div class="card-date-line mb-2">${date}</div>
+            <h2 class="post-title mb-2"><a href="${link}">${title}</a></h2>
+            <p class="post-excerpt" id="summary-${key}">${snippet}</p>
+            <div class="card-footer-meta">
+              <a class="continue-reading-link" href="${link}">{{ i18n "read_more" }} &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </script>
+  </div>
+</section>
+
+{{ $notFoundSrc := "" }}
+{{ if fileExists "assets/images/search-not-found.png" }}
+  {{ $notFoundSrc = (resources.Get "images/search-not-found.png").RelPermalink }}
+{{ end }}
+
+<script>
+  var indexURL = {{ "index.json" | relLangURL }};
+  var searchNotFoundImage = {{ $notFoundSrc | jsonify | safeJS }};
+</script>
+
+{{ end }}

@@ -1,0 +1,84 @@
+{{ define "main" }}
+
+<section class="page-hero-band">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="mb-3">
+      <ol class="breadcrumb-trail list-unstyled d-flex flex-wrap gap-2 small mb-0">
+        <li><a href="{{ site.BaseURL | relLangURL }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ .Title }}</li>
+      </ol>
+    </nav>
+    <span class="eyebrow-tag">Reader-Vetted Home Essentials</span>
+    <h1 class="page-hero-title mt-2 mb-3">{{ .Title }}</h1>
+    <p class="page-hero-desc mb-3">{{ .Description }}</p>
+    <div class="affiliate-disclosure-banner">
+      <i class="fas fa-info-circle me-2" aria-hidden="true"></i>
+      <span>{{ site.Params.affiliate_disclosure }} <a href="{{ "privacy-policy/" | relLangURL }}">Learn more</a>.</span>
+    </div>
+  </div>
+</section>
+
+{{ with site.Data.curated_finds.items }}
+{{/* Collect distinct rooms for client-side filtering */}}
+{{ $rooms := slice }}
+{{ range . }}
+  {{ if not (in $rooms .room) }}
+    {{ $rooms = $rooms | append .room }}
+  {{ end }}
+{{ end }}
+
+<section class="spaces-strip">
+  <div class="container">
+    <div class="spaces-strip-inner d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <span class="spaces-label text-uppercase fw-semibold">Filter by Space</span>
+      <div class="spaces-pills d-flex flex-wrap gap-2" role="group" aria-label="Filter curated finds by room">
+        <button type="button" class="space-pill active js-shop-filter" data-room="all">All Finds ({{ len . }})</button>
+        {{ range $rooms }}
+        <button type="button" class="space-pill js-shop-filter" data-room="{{ . }}">{{ . }}</button>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="shopGrid">
+      {{ range . }}
+      <div class="col js-shop-item" data-room="{{ .room }}">
+        <article class="affiliate-card affiliate-card-detailed h-100">
+          <div class="affiliate-card-media">
+            <span class="affiliate-badge">{{ .badge }}</span>
+            {{ partial "images/image.html" (dict "Src" .image "Class" "w-100" "Size" "560x380" "Alt" .title) }}
+          </div>
+          <div class="affiliate-card-body">
+            <div class="affiliate-card-meta d-flex align-items-center justify-content-between mb-2">
+              <span class="room-tag">{{ .room }} &middot; {{ .category }}</span>
+              <span class="price-tag">{{ .price }}</span>
+            </div>
+            <h2 class="affiliate-card-title h4 mb-2">{{ .title }}</h2>
+            <p class="affiliate-card-summary mb-3">{{ .summary }}</p>
+            {{ with .pros }}
+            <ul class="affiliate-pros list-unstyled small mb-4">
+              {{ range . }}
+              <li><i class="fas fa-check me-2" aria-hidden="true"></i>{{ . }}</li>
+              {{ end }}
+            </ul>
+            {{ end }}
+            <div class="affiliate-card-footer mt-auto pt-3 d-flex align-items-center justify-content-between">
+              <span class="retailer-name"><i class="fas fa-store me-1" aria-hidden="true"></i>{{ .retailer }}</span>
+              <a href="{{ .url }}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-accent">
+                Shop at Retailer <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{ end }}

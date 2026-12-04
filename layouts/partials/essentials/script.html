@@ -1,0 +1,20 @@
+{{- /* jQuery (for Slick & legacy plugins) */ -}}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
+
+{{- /* Bundled Plugin JS + Custom Script */ -}}
+{{ $scripts := slice }}
+{{ range site.Params.plugins.js }}
+  {{ if not (in .link "instafeed") }}
+    {{ with resources.Get .link }}
+      {{ $scripts = $scripts | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with resources.Get "js/script.js" }}
+  {{ $scripts = $scripts | append . }}
+{{ end }}
+
+{{ with $scripts }}
+  {{ $bundle := . | resources.Concat "js/bundle.js" | minify | fingerprint "sha256" }}
+  <script src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" defer></script>
+{{ end }}

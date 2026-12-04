@@ -1,0 +1,35 @@
+{{ define "main" }}
+
+<section class="page-hero-band">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="mb-3">
+      <ol class="breadcrumb-trail list-unstyled d-flex flex-wrap gap-2 small mb-0">
+        <li><a href="{{ site.BaseURL | relLangURL }}">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page">{{ .Title }}</li>
+      </ol>
+    </nav>
+    <span class="eyebrow-tag">Explore by Directory</span>
+    <h1 class="page-hero-title mt-2 mb-3">{{ .Title }}</h1>
+    <p class="page-hero-desc mb-0">Browse all curated rooms, interior styles, and home decor topics across {{ site.Title }}.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      {{ range .Data.Terms.ByCount }}
+        {{ if .Page.Title }}
+        <div class="col">
+          <a href="{{ .Page.RelPermalink }}" class="widget d-flex align-items-center justify-content-between text-decoration-none h-100 mb-0">
+            <span class="fw-semibold" style="color: var(--ink-heading);">{{ .Page.Title }}</span>
+            <span class="space-count badge rounded-pill" style="background: var(--brand-accent-soft); color: var(--brand-accent);">{{ .Count }}</span>
+          </a>
+        </div>
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ end }}

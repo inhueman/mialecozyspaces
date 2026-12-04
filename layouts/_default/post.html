@@ -1,0 +1,29 @@
+<article class="card post-card border-0 h-100">
+  <div class="card-img-wrapper">
+    {{ with .Params.categories }}
+      {{ range first 1 . }}
+        {{ if . }}
+        <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="badge-overlay">{{ . }}</a>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if .Params.image }}
+    <a href="{{ .RelPermalink }}" class="d-block overflow-hidden">
+      {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 card-photo" "Size" "540x360" "Alt" .Title) }}
+    </a>
+    {{ end }}
+  </div>
+  <div class="card-body">
+    <div class="card-date-line mb-2">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    </div>
+    <h3 class="post-title mb-2">
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </h3>
+    <p class="post-excerpt">{{ .Description | default (.Summary | plainify) | truncate 130 }}</p>
+    <div class="card-footer-meta">
+      <span class="read-time"><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
+      <a class="continue-reading-link" href="{{ .RelPermalink }}">Read Article &rarr;</a>
+    </div>
+  </div>
+</article>

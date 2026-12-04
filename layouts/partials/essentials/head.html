@@ -1,0 +1,39 @@
+{{- /* Resource Hints & Google Fonts */ -}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+{{- /* Main Stylesheets (SASS + Plugins) */ -}}
+{{ partial "essentials/style.html" . }}
+
+{{- /* Structured Data JSON-LD */ -}}
+{{ partial "seo/schema.html" . }}
+
+{{- /* Instant Dark/Light Theme Initialization (Prevents FOUC) */ -}}
+<script>
+(function() {
+  try {
+    var saved = localStorage.getItem('theme');
+    var defaultTheme = '{{ site.Params.theme_default | default "light" }}';
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = saved || (defaultTheme === 'automatic' ? (prefersDark ? 'dark' : 'light') : defaultTheme);
+    document.documentElement.setAttribute('data-theme', theme);
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();
+</script>
+
+{{- /* Google Tag Manager (Production) */ -}}
+{{- if hugo.IsProduction -}}
+  {{- with site.Params.google_tag_manager -}}
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ . }}');</script>
+  {{- end -}}
+{{- end -}}
+
+{{- with site.Params.custom_script -}}
+{{ . | safeHTML }}
+{{- end -}}

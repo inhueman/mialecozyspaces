@@ -1,0 +1,6 @@
+/* Button base styles — styled via custom.scss */
+.btn:focus,
+.btn.focus {
+  outline: 0;
+  box-shadow: none;
+}

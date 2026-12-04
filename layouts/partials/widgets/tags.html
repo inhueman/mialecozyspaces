@@ -1,0 +1,19 @@
+<div class="widget">
+  <h3 class="widget-title">{{ i18n "tags" }}</h3>
+  {{ if isset site.Taxonomies "tags" }}
+    {{ if gt (len site.Taxonomies.tags) 0 }}
+    <ul class="list-inline widget-list-inline mb-0">
+      {{ range $name, $items := site.Taxonomies.tags }}
+        {{ if $name }}
+        <li class="list-inline-item">
+          <a href="{{ .Page.RelPermalink }}"
+             {{ if and (eq $.Page.Kind "term") (eq $.Page.Type "tags") (eq $.Page.Title .Page.Title) }}class="active"{{ end }}>
+            #{{ .Page.Title }}
+          </a>
+        </li>
+        {{ end }}
+      {{ end }}
+    </ul>
+    {{ end }}
+  {{ end }}
+</div>

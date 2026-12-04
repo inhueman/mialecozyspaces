@@ -1,0 +1,33 @@
+{{/* Shop the Room Grid Shortcode: {{< shop-the-room ids="linen-throw,brass-table-lamp" title="Shop This Room" >}} */}}
+{{- $rawIds := .Get "ids" | default "" -}}
+{{- $ids := split $rawIds "," -}}
+{{- $heading := .Get "title" | default "Curated Picks for This Space" -}}
+
+<div class="article-shop-box my-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+    <h4 class="h5 mb-0">{{ $heading }}</h4>
+    <span class="small text-muted">Affiliate Picks</span>
+  </div>
+  <div class="row row-cols-1 row-cols-md-2 g-3">
+    {{ range site.Data.curated_finds.items }}
+      {{ if in $ids .id }}
+      <div class="col">
+        <div class="inline-pick-card h-100">
+          <div class="inline-pick-top d-flex align-items-start justify-content-between gap-2 mb-2">
+            <span class="room-tag">{{ .badge }}</span>
+            <span class="price-tag">{{ .price }}</span>
+          </div>
+          <h5 class="h6 mb-1">{{ .title }}</h5>
+          <p class="small text-muted mb-3">{{ .summary }}</p>
+          <div class="d-flex align-items-center justify-content-between mt-auto">
+            <span class="small fw-medium">{{ .retailer }}</span>
+            <a href="{{ .url }}" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-sm btn-accent">
+              View Pick <i class="fas fa-external-link-alt ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      {{ end }}
+    {{ end }}
+  </div>
+</div>

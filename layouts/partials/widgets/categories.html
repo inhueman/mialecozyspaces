@@ -1,0 +1,20 @@
+<div class="widget popular-topics">
+  <h3 class="widget-title">{{ i18n "popular_topics" }}</h3>
+  {{ if isset site.Taxonomies "categories" }}
+    {{ if gt (len site.Taxonomies.categories) 0 }}
+    <ul class="list-unstyled ps-0 widget-list mb-0">
+      {{ range $name, $items := site.Taxonomies.categories }}
+        {{ if $name }}
+        <li>
+          <a href="{{ .Page.RelPermalink }}"
+             {{ if and (eq $.Page.Kind "term") (eq $.Page.Type "categories") (eq $.Page.Title .Page.Title) }}class="active"{{ end }}>
+            <span>{{ .Page.Title }}</span>
+            <small class="count-pill">{{ len $items }}</small>
+          </a>
+        </li>
+        {{ end }}
+      {{ end }}
+    </ul>
+    {{ end }}
+  {{ end }}
+</div>

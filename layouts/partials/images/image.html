@@ -1,0 +1,45 @@
+{{ $imagePath := .Src }}
+{{ $class := .Class | default "img-fluid" }}
+{{ $size := .Size | default "" }}
+{{ $alt := .Alt | default "Miale Cozy Spaces interior decor" }}
+{{ $priority := .Priority | default "low" }}
+{{ $loading := cond (eq $priority "high") "eager" "lazy" }}
+{{ $fetchpriority := cond (eq $priority "high") "high" "auto" }}
+
+{{ if or (hasPrefix (string $imagePath) "http") (fileExists (add "static/" (string $imagePath))) }}
+  <img loading="{{ $loading }}" fetchpriority="{{ $fetchpriority }}" decoding="async" src="{{ $imagePath | absURL }}" alt="{{ $alt }}" class="{{ $class }}">
+{{ else if fileExists (add "assets/" (string $imagePath)) }}
+  {{ $image := resources.Get $imagePath }}
+  {{ $imageExt := path.Ext $image }}
+  {{ if or (eq $imageExt ".gif") (eq $imageExt ".svg") }}
+    <img src="{{ $image.RelPermalink }}" loading="{{ $loading }}" fetchpriority="{{ $fetchpriority }}" decoding="async" alt="{{ $alt }}" class="{{ $class }}">
+  {{ else if $size }}
+    {{ $hasDims := findRE `^\d+x\d+$` (string $size) }}
+    {{ if $hasDims }}
+      {{ $imageFallback := $image.Fill (add (string $size) " Smart") }}
+      {{ $imageWebp := $image.Fill (add (string $size) " Smart webp q85") }}
+      <picture>
+        <source srcset="{{ $imageWebp.RelPermalink }}" type="image/webp">
+        <img loading="{{ $loading }}" fetchpriority="{{ $fetchpriority }}" decoding="async" src="{{ $imageFallback.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" width="{{ $imageWebp.Width }}" height="{{ $imageWebp.Height }}">
+      </picture>
+    {{ else }}
+      {{ $imageFallback := $image.Resize (string $size) }}
+      {{ $imageWebp := $image.Resize (add (string $size) " webp q85") }}
+      <picture>
+        <source srcset="{{ $imageWebp.RelPermalink }}" type="image/webp">
+        <img loading="{{ $loading }}" fetchpriority="{{ $fetchpriority }}" decoding="async" src="{{ $imageFallback.RelPermalink }}" alt="{{ $alt }}" class="{{ $class }}" width="{{ $imageWebp.Width }}" height="{{ $imageWebp.Height }}">
+      </picture>
+    {{ end }}
+  {{ else }}
+    {{ $imageFallback := $image.Resize "1400x q85" }}
+    {{ $desktopBase := $image.Resize "1200x webp q82" }}
+    {{ $tabletBase := $image.Resize "800x webp q82" }}
+    {{ $mobileBase := $image.Resize "480x webp q80" }}
+    <picture>
+      <source srcset="{{ $mobileBase.RelPermalink }}" media="(max-width: 576px)" type="image/webp">
+      <source srcset="{{ $tabletBase.RelPermalink }}" media="(max-width: 992px)" type="image/webp">
+      <source srcset="{{ $desktopBase.RelPermalink }}" type="image/webp">
+      <img loading="{{ $loading }}" fetchpriority="{{ $fetchpriority }}" decoding="async" class="{{ $class }}" src="{{ $imageFallback.RelPermalink }}" alt="{{ $alt }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
+    </picture>
+  {{ end }}
+{{ end }}

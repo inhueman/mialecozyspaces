@@ -1,0 +1,25 @@
+{{- /* Compiled SCSS via Dart Sass */ -}}
+{{ $sassOpts := dict "targetPath" "css/style.css" "outputStyle" "compressed" "enableSourceMap" false "includePaths" (slice "themes/mialecozyspaces/assets/scss" "themes/mialecozyspaces/assets/scss/bootstrap") }}
+{{ with resources.Get "scss/style.scss" }}
+  {{ $style := . | resources.ExecuteAsTemplate "style.processed.scss" $ | css.Sass $sassOpts | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+{{ end }}
+
+{{- /* Plugin CSS bundled cleanly */ -}}
+{{ $styles := slice }}
+{{ with site.Params.plugins.css }}
+  {{ range . }}
+    {{ if findRE "^http" .link }}
+      <link rel="stylesheet" href="{{ .link | relURL }}" {{ with .attributes }}{{ . | safeHTMLAttr }}{{ end }}>
+    {{ else }}
+      {{ with resources.Get .link }}
+        {{ $styles = $styles | append . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ with $styles }}
+  {{ $plugins := . | resources.Concat "css/plugins.css" | minify | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $plugins.RelPermalink }}" integrity="{{ $plugins.Data.Integrity }}">
+{{ end }}
