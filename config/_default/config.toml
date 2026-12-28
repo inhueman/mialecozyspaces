@@ -4,7 +4,6 @@ title = "Miale Cozy Spaces"
 theme = "mialecozyspaces"
 timeout = 300000
 defaultContentLanguage = "en"
-disableLanguages = ["fr"]
 enableRobotsTXT = true
 
 [build]

@@ -1,14 +1,7 @@
-{{- /* jQuery (for Slick & legacy plugins) */ -}}
-<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous" defer></script>
-
-{{- /* Bundled Plugin JS + Custom Script */ -}}
+{{- /* Core Bundle: Bootstrap JS + Site Script (Zero jQuery) */ -}}
 {{ $scripts := slice }}
-{{ range site.Params.plugins.js }}
-  {{ if not (in .link "instafeed") }}
-    {{ with resources.Get .link }}
-      {{ $scripts = $scripts | append . }}
-    {{ end }}
-  {{ end }}
+{{ with resources.Get "plugins/bootstrap/bootstrap.js" }}
+  {{ $scripts = $scripts | append . }}
 {{ end }}
 {{ with resources.Get "js/script.js" }}
   {{ $scripts = $scripts | append . }}
@@ -17,4 +10,19 @@
 {{ with $scripts }}
   {{ $bundle := . | resources.Concat "js/bundle.js" | minify | fingerprint "sha256" }}
   <script src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" defer></script>
+{{ end }}
+
+{{- /* Load Fuse.js + Search Script only on the Search page */ -}}
+{{ if eq .Layout "search" }}
+  {{ $searchScripts := slice }}
+  {{ with resources.Get "plugins/search/fuse.min.js" }}
+    {{ $searchScripts = $searchScripts | append . }}
+  {{ end }}
+  {{ with resources.Get "plugins/search/search.js" }}
+    {{ $searchScripts = $searchScripts | append . }}
+  {{ end }}
+  {{ with $searchScripts }}
+    {{ $searchBundle := . | resources.Concat "js/search-bundle.js" | minify | fingerprint "sha256" }}
+    <script src="{{ $searchBundle.RelPermalink }}" integrity="{{ $searchBundle.Data.Integrity }}" defer></script>
+  {{ end }}
 {{ end }}

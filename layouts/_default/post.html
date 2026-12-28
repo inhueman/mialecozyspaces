@@ -21,7 +21,7 @@
     <h3 class="post-title mb-2">
       <a href="{{ .RelPermalink }}">{{ .Title }}</a>
     </h3>
-    <p class="post-excerpt">{{ .Description | default (.Summary | plainify) | truncate 130 }}</p>
+    <p class="post-excerpt">{{ .Description | default (.Summary | plainify) | truncate 95 }}</p>
     <div class="card-footer-meta">
       <span class="read-time"><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
       <a class="continue-reading-link" href="{{ .RelPermalink }}">Read Article &rarr;</a>

@@ -38,6 +38,9 @@
                 <span class="meta-item"><i class="fas fa-sync-alt me-1" aria-hidden="true"></i>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "Jan 2, 2006" }}</time></span>
                 {{ end }}
                 <span class="meta-item"><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
+                {{ with .Params.featured_finds }}
+                <a href="#shop-space-title" class="category-badge ms-auto"><i class="fas fa-shopping-bag me-1" aria-hidden="true"></i>Shop {{ len . }} Picks &darr;</a>
+                {{ end }}
               </div>
 
               <h1 class="article-hero-title mb-3">{{ $page.Title }}</h1>
@@ -159,11 +162,20 @@
                   <ul class="social-share-buttons d-flex flex-wrap gap-2 list-unstyled mb-0">
                     {{ $url := .Permalink | absLangURL }}
                     {{ $imgUrl := "" }}
-                    {{ with .Params.image }}
-                      {{ $imgUrl = . | absURL }}
+                    {{ with (.Params.pin_image | default .Params.image) }}
+                      {{ if fileExists (add "assets/" .) }}
+                        {{ $pinRes := resources.Get . }}
+                        {{ if ne (path.Ext $pinRes) ".svg" }}
+                          {{ $imgUrl = ($pinRes.Fill "1000x1500 Smart q85").Permalink }}
+                        {{ else }}
+                          {{ $imgUrl = $pinRes.Permalink }}
+                        {{ end }}
+                      {{ else }}
+                        {{ $imgUrl = . | absURL }}
+                      {{ end }}
                     {{ end }}
                     <li>
-                      <a href="https://pinterest.com/pin/create/button/?url={{ $url }}&amp;media={{ $imgUrl }}&amp;description={{ .Title | urlquery }}"
+                      <a href="https://pinterest.com/pin/create/button/?url={{ $url }}&amp;media={{ $imgUrl }}&amp;description={{ (.Params.pin_description | default .Title) | urlquery }}"
                          class="social-button pinterest" target="_blank" rel="noopener noreferrer" aria-label="Pin on Pinterest">
                         <i class="fab fa-pinterest-p" aria-hidden="true"></i><span>Pin It</span>
                       </a>

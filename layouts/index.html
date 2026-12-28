@@ -1,8 +1,10 @@
 {{ define "main" }}
 
-{{ $posts := where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts")) }}
+{{ $posts := (where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts"))).ByDate.Reverse }}
+{{ $featured := where $posts "Params.popular" true }}
+{{ $sliderPosts := $featured | default $posts }}
 
-<!-- Editorial Split Hero -->
+<!-- Editorial Split Hero + Featured Stories Slider -->
 <section class="hero-editorial">
   <div class="container">
     <div class="row align-items-center g-5">
@@ -35,10 +37,14 @@
       </div>
 
       <div class="col-lg-7">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <span class="eyebrow-tag">{{ i18n "featured_posts" | default "Featured Stories" }}</span>
+          <span class="small text-muted">Editor's Picks</span>
+        </div>
         <div class="hero-slider-frame">
           <div class="banner-slider">
-            {{ range $idx, $post := first 4 $posts }}
-            <div class="hero-slide">
+            {{ range $idx, $post := first 4 $sliderPosts }}
+            <div class="hero-slide{{ if eq $idx 0 }} is-active{{ end }}">
               <div class="hero-slide-media">
                 {{ $prio := cond (eq $idx 0) "high" "low" }}
                 <a href="{{ $post.RelPermalink }}" tabindex="-1">
@@ -46,7 +52,8 @@
                 </a>
               </div>
               <div class="hero-slide-body">
-                <div class="d-flex align-items-center gap-2 mb-2">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                  <span class="featured-label-pill">Featured</span>
                   {{ with $post.Params.categories }}
                     {{ range first 1 . }}
                     <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="hero-cat-pill">{{ . }}</a>
@@ -90,6 +97,139 @@
   </div>
 </section>
 
+<!-- Latest Post Spotlight + Latest from the Journal -->
+<section class="section latest-post staggered-grid-wrapper">
+  <div class="container">
+    <div class="section-header d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-5 gap-3">
+      <div>
+        <span class="eyebrow-tag">Fresh Off the Desk</span>
+        <h2 class="section-display-title mt-2 mb-0">{{ i18n "latest_posts" }}</h2>
+      </div>
+      <a href="{{ "posts/" | relLangURL }}" class="editorial-link">
+        View All {{ len $posts }} Guides <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    {{ range first 1 $posts }}
+    <article class="latest-spotlight-card mb-5">
+      <div class="row g-0 align-items-stretch">
+        <div class="col-lg-6">
+          <a href="{{ .RelPermalink }}" class="latest-spotlight-media d-block h-100">
+            {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 h-100" "Size" "760x480" "Alt" .Title) }}
+          </a>
+        </div>
+        <div class="col-lg-6 d-flex align-items-center">
+          <div class="latest-spotlight-body">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+              <span class="featured-label-pill">Latest Post</span>
+              {{ with .Params.categories }}
+                {{ range first 1 . }}
+                <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="compact-cat-link">{{ . }}</a>
+                {{ end }}
+              {{ end }}
+              <span class="small text-muted">&middot; {{ .Date.Format "Jan 2, 2006" }} &middot; {{ .ReadingTime }} min read</span>
+            </div>
+            <h3 class="latest-spotlight-title mb-3">
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h3>
+            <p class="mb-4">{{ .Description | default (.Summary | plainify) | truncate 180 }}</p>
+            <a href="{{ .RelPermalink }}" class="btn btn-primary">
+              Read Latest Guide <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+    {{ end }}
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-lg-4 staggered-grid-4">
+      {{ range first 8 (after 1 $posts) }}
+        <div class="col">
+          {{ .Render "post" }}
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- Most Read Guides -->
+{{ if gt (len $featured) 0 }}
+<section class="section editors-favorites-section">
+  <div class="container">
+    <div class="section-header d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-5 gap-3">
+      <div>
+        <span class="eyebrow-tag">Reader Favorites</span>
+        <h2 class="section-display-title mt-2 mb-0">{{ i18n "popular_posts" }}</h2>
+      </div>
+      <a href="{{ "posts/" | relLangURL }}" class="editorial-link">
+        All Interior Articles <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      {{ range first 1 $featured }}
+      <div class="col-lg-7">
+        <article class="featured-story-card h-100">
+          <a href="{{ .RelPermalink }}" class="featured-story-media">
+            {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 h-100" "Size" "820x520" "Alt" .Title) }}
+          </a>
+          <div class="featured-story-body">
+            <div class="story-meta mb-2">
+              <span class="popular-rank-pill">#01 Most Read</span>
+              {{ with .Params.categories }}
+                {{ range first 1 . }}
+                <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="compact-cat-link">{{ . }}</a>
+                <span>&middot;</span>
+                {{ end }}
+              {{ end }}
+              <span><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
+            </div>
+            <h3 class="featured-story-title mb-3">
+              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h3>
+            <p class="featured-story-excerpt mb-4">{{ .Description | default (.Summary | plainify) | truncate 165 }}</p>
+            <a href="{{ .RelPermalink }}" class="continue-reading-link">
+              Read Full Guide <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+      {{ end }}
+
+      <div class="col-lg-5 d-flex flex-column gap-4">
+        {{ range $idx, $item := first 3 (after 1 $featured) }}
+        <article class="compact-story-card flex-grow-1">
+          <div class="row g-0 h-100 align-items-center">
+            <div class="col-4 col-sm-4 h-100">
+              <a href="{{ $item.RelPermalink }}" class="compact-story-img-wrap">
+                {{ partial "images/image.html" (dict "Src" $item.Params.image "Class" "w-100 h-100" "Size" "280x260" "Alt" $item.Title) }}
+              </a>
+            </div>
+            <div class="col-8 col-sm-8">
+              <div class="compact-story-body">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span class="popular-rank-inline">{{ printf "%02d" (add $idx 2) }}</span>
+                  {{ with $item.Params.categories }}
+                    {{ range first 1 . }}
+                    <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="compact-cat-link">{{ . }}</a>
+                    {{ end }}
+                  {{ end }}
+                </div>
+                <h3 class="compact-story-title mt-1 mb-2">
+                  <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+                </h3>
+                <span class="compact-read-time"><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ $item.ReadingTime }} min read</span>
+              </div>
+            </div>
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}
+
 <!-- Curated Affiliate Finds Showcase -->
 {{ with site.Data.curated_finds.items }}
 <section class="section curated-shop-section">
@@ -108,7 +248,7 @@
       </div>
     </div>
 
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-lg-4 staggered-grid-4">
       {{ range first 4 . }}
       <div class="col">
         <article class="affiliate-card h-100">
@@ -137,106 +277,6 @@
   </div>
 </section>
 {{ end }}
-
-<!-- Editor's Favorites -->
-{{ $popular := where $posts "Params.popular" "in" (slice true "true") }}
-{{ if gt (len $popular) 0 }}
-<section class="section editors-favorites-section">
-  <div class="container">
-    <div class="section-header d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-5 gap-3">
-      <div>
-        <span class="eyebrow-tag">Reader Favorites</span>
-        <h2 class="section-display-title mt-2 mb-0">{{ i18n "popular_posts" }}</h2>
-      </div>
-      <a href="{{ "posts/" | relLangURL }}" class="editorial-link">
-        All Interior Articles <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
-      </a>
-    </div>
-
-    <div class="row g-4 align-items-stretch">
-      {{ range first 1 $popular }}
-      <div class="col-lg-7">
-        <article class="featured-story-card h-100">
-          <a href="{{ .RelPermalink }}" class="featured-story-media">
-            {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 h-100" "Size" "820x520" "Alt" .Title) }}
-          </a>
-          <div class="featured-story-body">
-            <div class="story-meta mb-2">
-              {{ with .Params.categories }}
-                {{ range first 1 . }}
-                <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="compact-cat-link">{{ . }}</a>
-                <span>&middot;</span>
-                {{ end }}
-              {{ end }}
-              <span><i class="fas fa-calendar-alt me-1" aria-hidden="true"></i>{{ .Date.Format "Jan 2, 2006" }}</span>
-              <span>&middot;</span>
-              <span><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
-            </div>
-            <h3 class="featured-story-title mb-3">
-              <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-            </h3>
-            <p class="featured-story-excerpt mb-4">{{ .Description | default (.Summary | plainify) | truncate 165 }}</p>
-            <a href="{{ .RelPermalink }}" class="continue-reading-link">
-              Read Full Guide <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
-            </a>
-          </div>
-        </article>
-      </div>
-      {{ end }}
-
-      <div class="col-lg-5 d-flex flex-column gap-4">
-        {{ range first 3 (after 1 $popular) }}
-        <article class="compact-story-card flex-grow-1">
-          <div class="row g-0 h-100 align-items-center">
-            <div class="col-4 col-sm-4 h-100">
-              <a href="{{ .RelPermalink }}" class="compact-story-img-wrap">
-                {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 h-100" "Size" "280x260" "Alt" .Title) }}
-              </a>
-            </div>
-            <div class="col-8 col-sm-8">
-              <div class="compact-story-body">
-                {{ with .Params.categories }}
-                  {{ range first 1 . }}
-                  <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="compact-cat-link">{{ . }}</a>
-                  {{ end }}
-                {{ end }}
-                <h3 class="compact-story-title mt-1 mb-2">
-                  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                </h3>
-                <span class="compact-read-time"><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
-              </div>
-            </div>
-          </div>
-        </article>
-        {{ end }}
-      </div>
-    </div>
-  </div>
-</section>
-{{ end }}
-
-<!-- Latest Journal Articles -->
-<section class="section latest-post staggered-grid-wrapper">
-  <div class="container">
-    <div class="section-header d-flex flex-column flex-md-row align-items-md-end justify-content-between mb-5 gap-3">
-      <div>
-        <span class="eyebrow-tag">Fresh Inspiration</span>
-        <h2 class="section-display-title mt-2 mb-0">{{ i18n "latest_posts" }}</h2>
-      </div>
-      <a href="{{ "posts/" | relLangURL }}" class="editorial-link">
-        View All {{ len $posts }} Guides <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
-      </a>
-    </div>
-
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 staggered-grid">
-      {{ range first 6 $posts }}
-        <div class="col">
-          {{ .Render "post" }}
-        </div>
-      {{ end }}
-    </div>
-  </div>
-</section>
 
 <!-- Editorial Newsletter Banner -->
 {{ with site.Params.subscription }}

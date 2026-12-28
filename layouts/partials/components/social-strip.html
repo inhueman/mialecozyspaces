@@ -1,0 +1,36 @@
+{{- $posts := (where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts"))).ByDate.Reverse -}}
+<section class="social-gallery-strip" aria-label="Pinterest and Instagram Room Inspiration">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 mb-4">
+      <div>
+        <span class="eyebrow-tag">Daily Visual Boards</span>
+        <h2 class="h3 mt-1 mb-0">Pin &amp; Follow Our Cozy Spaces</h2>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="https://www.pinterest.com/mialecozy/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-accent">
+          <i class="fab fa-pinterest-p me-1" aria-hidden="true"></i> Follow on Pinterest
+        </a>
+        <a href="https://www.instagram.com/mialecozy/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+          <i class="fab fa-instagram me-1" aria-hidden="true"></i> @mialecozy
+        </a>
+      </div>
+    </div>
+
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+      {{ range first 6 $posts }}
+      <div class="col">
+        <a href="{{ .RelPermalink }}" class="social-tile" aria-label="{{ .Title }}">
+          {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 h-100" "Size" "340x340" "Alt" .Title) }}
+          <span class="social-tile-caption">
+            {{ with .Params.categories }}
+              {{ range first 1 . }}
+              <small>{{ . }}</small>
+              {{ end }}
+            {{ end }}
+          </span>
+        </a>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>

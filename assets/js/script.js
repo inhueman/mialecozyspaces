@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // 6. Graceful Newsletter & Contact Form Handling (when no external endpoint is wired yet)
+  // 6. Graceful Newsletter & Contact Form Handling
   document.querySelectorAll('.js-newsletter-form').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       var action = form.getAttribute('action');
@@ -125,19 +125,86 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // 7. Hero Banner Slider (jQuery + Slick)
-  if (typeof jQuery !== 'undefined' && jQuery('.banner-slider').length) {
-    jQuery('.banner-slider').slick({
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      autoplay: true,
-      autoplaySpeed: 5500,
-      dots: false,
-      arrows: true,
-      speed: 650,
-      fade: true,
-      prevArrow: '<button type="button" class="prevArrow" aria-label="Previous featured guide"><i class="fas fa-arrow-left"></i><span>Prev</span></button>',
-      nextArrow: '<button type="button" class="nextArrow" aria-label="Next featured guide"><i class="fas fa-arrow-right"></i><span>Next</span></button>'
+  // 7. Lightweight Vanilla JS Hero Slider (replaces jQuery + Slick)
+  var slider = document.querySelector('.banner-slider');
+  if (slider) {
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('.hero-slide'));
+    if (slides.length > 1) {
+      var current = 0;
+      var timer = null;
+
+      var prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'slick-arrow prevArrow';
+      prevBtn.setAttribute('aria-label', 'Previous featured guide');
+      prevBtn.innerHTML = '<i class="fas fa-arrow-left" aria-hidden="true"></i>';
+
+      var nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'slick-arrow nextArrow';
+      nextBtn.setAttribute('aria-label', 'Next featured guide');
+      nextBtn.innerHTML = '<i class="fas fa-arrow-right" aria-hidden="true"></i>';
+
+      slider.appendChild(prevBtn);
+      slider.appendChild(nextBtn);
+
+      function showSlide(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach(function (s, i) {
+          s.classList.toggle('is-active', i === current);
+        });
+      }
+
+      function resetTimer() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(function () { showSlide(current + 1); }, 6000);
+      }
+
+      prevBtn.addEventListener('click', function () {
+        showSlide(current - 1);
+        resetTimer();
+      });
+
+      nextBtn.addEventListener('click', function () {
+        showSlide(current + 1);
+        resetTimer();
+      });
+
+      slider.addEventListener('mouseenter', function () {
+        if (timer) clearInterval(timer);
+      });
+      slider.addEventListener('mouseleave', resetTimer);
+
+      showSlide(0);
+      resetTimer();
+    } else if (slides.length === 1) {
+      slides[0].classList.add('is-active');
+    }
+  }
+
+  // 8. Smooth Natural Scroll-Reveal Animations
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var revealTargets = document.querySelectorAll('.post-card, .affiliate-card, .latest-spotlight-card, .featured-story-card, .compact-story-card, .social-tile, .dispatch-banner');
+    revealTargets.forEach(function (el) {
+      el.classList.add('reveal-up');
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      var delayIndex = 0;
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var target = entry.target;
+          target.style.transitionDelay = Math.min(delayIndex * 45, 225) + 'ms';
+          target.classList.add('is-visible');
+          delayIndex++;
+          observer.unobserve(target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    revealTargets.forEach(function (el) {
+      observer.observe(el);
     });
   }
 });

@@ -10,7 +10,7 @@ At **Miale Cozy Spaces** (`https://mialecozy.online/`), your trust and privacy c
 
 ## FTC Affiliate Disclosure
 
-Miale Cozy Spaces participates in affiliate marketing programs—including the Amazon Services LLC Associates Program and select home & lifestyle retail partner networks—designed to provide a means for sites to earn advertising fees by linking to vetted products.
+Miale Cozy Spaces participates in affiliate marketing programs—including the **Amazon Services LLC Associates Program**, **CJ Affiliate (Commission Junction)**, **Impact**, and select home & lifestyle brand partnerships—designed to provide a means for sites to earn advertising fees by linking to vetted products.
 
 - **No Extra Cost to You:** Clicking an affiliate link and making a purchase never increases the price you pay.
 - **Editorial Independence:** Product selections are guided by material quality, aesthetic fit, and reader usefulness. Sponsored or affiliate links are tagged with `rel="sponsored noopener noreferrer"` in accordance with search and FTC best practices.

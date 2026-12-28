@@ -17,7 +17,7 @@ theme_default = "light" # available options [light/dark/automatic]
 theme_copyright = false
 copyright = "© 2026 Miale Cozy Spaces. Curated home decor, interior inspiration, and thoughtful living."
 tagline = "Warm, livable interiors & curated home finds."
-affiliate_disclosure = "Transparency Note: Miale Cozy Spaces is reader-supported. When you buy through curated links on our site, we may earn an affiliate commission at no extra cost to you."
+affiliate_disclosure = "Transparency Note: Miale Cozy Spaces is reader-supported through affiliate partnerships with Amazon Associates, CJ Affiliate (Commission Junction), and Impact. Qualifying purchases via our links may earn a commission at no extra cost to you."
 
 # search
 search = true
@@ -97,7 +97,7 @@ button = "I Accept"
 
 ######################## sidebar widgets #########################
 [widgets]
-sidebar = ["author", "categories", "tags", "newsletter"]
+sidebar = ["author", "popular-posts", "categories", "tags", "newsletter"]
 
 ############################# social site ########################
 [[social]]

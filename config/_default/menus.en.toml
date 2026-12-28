@@ -37,15 +37,33 @@ weight = 4
 
 [[main]]
 parent = "Spaces"
+name = "Kitchen"
+url = "categories/kitchen/"
+weight = 5
+
+[[main]]
+parent = "Spaces"
+name = "Dining"
+url = "categories/dining/"
+weight = 6
+
+[[main]]
+parent = "Spaces"
+name = "Bathroom"
+url = "categories/bathroom/"
+weight = 7
+
+[[main]]
+parent = "Spaces"
 name = "Outdoor & Patio"
 url = "categories/outdoor-patio/"
-weight = 5
+weight = 8
 
 [[main]]
 parent = "Spaces"
 name = "Sustainable Living"
 url = "categories/sustainable-living/"
-weight = 6
+weight = 9
 
 [[main]]
 name = "Journal"
@@ -100,15 +118,33 @@ weight = 4
 
 [[offcanvas]]
 parent = "Spaces"
+name = "Kitchen"
+url = "categories/kitchen/"
+weight = 5
+
+[[offcanvas]]
+parent = "Spaces"
+name = "Dining"
+url = "categories/dining/"
+weight = 6
+
+[[offcanvas]]
+parent = "Spaces"
+name = "Bathroom"
+url = "categories/bathroom/"
+weight = 7
+
+[[offcanvas]]
+parent = "Spaces"
 name = "Outdoor & Patio"
 url = "categories/outdoor-patio/"
-weight = 5
+weight = 8
 
 [[offcanvas]]
 parent = "Spaces"
 name = "Sustainable Living"
 url = "categories/sustainable-living/"
-weight = 6
+weight = 9
 
 [[offcanvas]]
 name = "Journal"

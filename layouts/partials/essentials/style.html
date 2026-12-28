@@ -1,25 +1,20 @@
-{{- /* Compiled SCSS via Dart Sass */ -}}
+{{- /* Compiled SCSS via Dart Sass / Hugo Pipes */ -}}
 {{ $sassOpts := dict "targetPath" "css/style.css" "outputStyle" "compressed" "enableSourceMap" false "includePaths" (slice "themes/mialecozyspaces/assets/scss" "themes/mialecozyspaces/assets/scss/bootstrap") }}
 {{ with resources.Get "scss/style.scss" }}
   {{ $style := . | resources.ExecuteAsTemplate "style.processed.scss" $ | css.Sass $sassOpts | minify | fingerprint "sha256" }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 {{ end }}
 
-{{- /* Plugin CSS bundled cleanly */ -}}
+{{- /* Non-blocking Icon CSS (Font Awesome only, Slick removed) */ -}}
 {{ $styles := slice }}
-{{ with site.Params.plugins.css }}
-  {{ range . }}
-    {{ if findRE "^http" .link }}
-      <link rel="stylesheet" href="{{ .link | relURL }}" {{ with .attributes }}{{ . | safeHTMLAttr }}{{ end }}>
-    {{ else }}
-      {{ with resources.Get .link }}
-        {{ $styles = $styles | append . }}
-      {{ end }}
-    {{ end }}
+{{ range slice "plugins/font-awesome/fontawesome.min.css" "plugins/font-awesome/brands.css" "plugins/font-awesome/solid.css" }}
+  {{ with resources.Get . }}
+    {{ $styles = $styles | append . }}
   {{ end }}
 {{ end }}
 
 {{ with $styles }}
   {{ $plugins := . | resources.Concat "css/plugins.css" | minify | fingerprint "sha256" }}
-  <link rel="stylesheet" href="{{ $plugins.RelPermalink }}" integrity="{{ $plugins.Data.Integrity }}">
+  <link rel="preload" href="{{ $plugins.RelPermalink }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="{{ $plugins.RelPermalink }}" integrity="{{ $plugins.Data.Integrity }}"></noscript>
 {{ end }}

@@ -1,0 +1,26 @@
+<div class="widget widget-popular-posts">
+  <h3 class="widget-title">{{ i18n "most_read" | default "Most Read" }}</h3>
+  {{ $posts := where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts")) }}
+  {{ $popular := where $posts "Params.popular" true }}
+  {{ $list := $popular | default $posts }}
+  <ul class="list-unstyled ps-0 mb-0 popular-widget-list">
+    {{ range $idx, $item := first 4 $list }}
+      {{ if ne $item.Permalink $.Permalink }}
+      <li class="popular-widget-item">
+        <a href="{{ $item.RelPermalink }}" class="d-flex align-items-start gap-3">
+          <span class="popular-rank">{{ printf "%02d" (add $idx 1) }}</span>
+          <div class="flex-grow-1">
+            {{ with $item.Params.categories }}
+              {{ range first 1 . }}
+              <span class="popular-widget-cat d-block">{{ . }}</span>
+              {{ end }}
+            {{ end }}
+            <span class="popular-widget-title d-block">{{ $item.Title }}</span>
+            <span class="popular-widget-meta">{{ $item.ReadingTime }} min read</span>
+          </div>
+        </a>
+      </li>
+      {{ end }}
+    {{ end }}
+  </ul>
+</div>

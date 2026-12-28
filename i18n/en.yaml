@@ -26,7 +26,13 @@
   translation: Back to Home
 
 - id: popular_posts
-  translation: Editor's Favorites
+  translation: Most Read Guides
+
+- id: most_read
+  translation: Most Read
+
+- id: featured_posts
+  translation: Featured Stories
 
 - id: latest_posts
   translation: Latest from the Journal

@@ -83,3 +83,367 @@ items:
       - Cotton blend eliminates scratchy raw jute feel
       - Biodegradable natural plant fibers
     url: "https://www.amazon.com/s?k=soft+braided+jute+cotton+area+rug+5x8&tag=mialecozy-20"
+  - id: acacia-counter-tray
+    title: Solid Acacia Wood Countertop Organizer Tray
+    room: Kitchen
+    category: Countertop Storage
+    retailer: Yamazaki / Amazon
+    price: "$36"
+    badge: Kitchen Favorite
+    rating: "4.8"
+    image: images/blog/02.jpg
+    summary: Slim-profile solid wood riser that corrals olive oil bottles, salt cellars, and dish soap into one calm, wipeable zone.
+    pros:
+      - Water-resistant natural wood grain finish
+      - Elevates everyday bottles off wet counters
+    url: "https://www.amazon.com/s?k=acacia+wood+kitchen+counter+tray+organizer&tag=mialecozy-20"
+  - id: waffle-bath-towels
+    title: Organic Turkish Cotton Waffle Bath Towel Set
+    room: Bathroom
+    category: Bath Linens
+    retailer: Brooklinen / Amazon
+    price: "$68"
+    badge: Spa Essential
+    rating: "4.9"
+    image: images/blog/04.jpg
+    summary: Lightweight honeycomb weave that dries twice as fast as heavy terry cloth while giving compact bathrooms a boutique spa texture.
+    pros:
+      - Quick-drying weave prevents musty dampness
+      - Compact fold saves linen closet space
+    url: "https://www.amazon.com/s?k=organic+turkish+cotton+waffle+bath+towels&tag=mialecozy-20"
+  - id: linen-table-runner
+    title: Stonewashed Oat Linen Dining Table Runner
+    room: Dining
+    category: Table Linens
+    retailer: Crate & Barrel / Amazon
+    price: "$42"
+    badge: Host's Choice
+    rating: "4.8"
+    image: images/blog/03.jpg
+    summary: Softly textured oatmeal flax runner that grounds ceramic bowls, taper candles, and seasonal greenery without feeling formal.
+    pros:
+      - Machine washable with relaxed natural drape
+      - Neutral oat tone pairs with wood or stone tables
+    url: "https://www.amazon.com/s?k=washed+oat+linen+dining+table+runner&tag=mialecozy-20"
+  - id: fluted-glass-pendant
+    title: Warm Fluted Glass & Brass Dining Pendant Light
+    room: Dining
+    category: Lighting
+    retailer: West Elm / Amazon
+    price: "$138"
+    badge: Statement Glow
+    rating: "4.8"
+    image: images/blog/06.jpg
+    summary: Ribbed amber-tinted glass shade that softens overhead dining bulbs into an inviting dinner-party glow.
+    pros:
+      - Dimmable warm diffusion without harsh glare
+      - Adjustable cord height for low or high ceilings
+    url: "https://www.amazon.com/s?k=fluted+glass+brass+pendant+light+warm&tag=mialecozy-20"
+  - id: slim-laundry-cart
+    title: 3-Tier Slim Rolling Laundry Cart
+    room: Small Spaces
+    category: Laundry Storage
+    retailer: Amazon
+    price: "$34"
+    badge: Narrow Gap Hero
+    rating: "4.7"
+    image: images/blog/04.jpg
+    summary: Narrow 5-inch rolling utility cart that slides cleanly between washer and dryer to hold detergent, dryer sheets, and stain sprays.
+    pros:
+      - Smooth-glide caster wheels for tight gaps
+      - Ventilated shelves with raised side rails
+    url: "https://www.amazon.com/s?k=slim+rolling+laundry+cart+narrow&tag=mialecozy-20"
+  - id: over-door-laundry-rack
+    title: Over-Door & Wall Laundry Organizer Rack
+    room: Small Spaces
+    category: Laundry Storage
+    retailer: Amazon
+    price: "$29"
+    badge: Renter Friendly
+    rating: "4.6"
+    image: images/blog/04.jpg
+    summary: No-drill vertical door and wall organizer that keeps laundry bottles, pegs, and lint brushes visible and off the floor.
+    pros:
+      - Zero wall damage for rental apartments
+      - Deep wire baskets prevent bottle tipping
+    url: "https://www.amazon.com/s?k=over+the+door+laundry+organizer+baskets&tag=mialecozy-20"
+  - id: divided-sorting-hamper
+    title: 3-Section Divided Laundry Sorting Hamper
+    room: Small Spaces
+    category: Laundry Storage
+    retailer: Amazon
+    price: "$46"
+    badge: Time Saver
+    rating: "4.8"
+    image: images/blog/04.jpg
+    summary: Breathable divided hamper with labeled compartments for lights, darks, and delicates so sorting happens automatically.
+    pros:
+      - Removable washable inner bags
+      - Folds flat when not in use
+    url: "https://www.amazon.com/s?k=3+section+divided+laundry+sorter+hamper&tag=mialecozy-20"
+  - id: stain-remover-spray
+    title: Plant-Based Enzyme Stain Remover Spray
+    room: Small Spaces
+    category: Laundry Care
+    retailer: Amazon
+    price: "$14"
+    badge: Washday Staple
+    rating: "4.8"
+    image: images/blog/01.jpg
+    summary: Gentle enzyme-powered pre-treat spray that lifts coffee, food, and collar marks before they set in the wash.
+    pros:
+      - Safe on everyday cottons and linens
+      - Fragrance-free gentle formula
+    url: "https://www.amazon.com/s?k=enzyme+laundry+stain+remover+spray&tag=mialecozy-20"
+  - id: washer-cleaner-tablets
+    title: Effervescent Washing Machine Cleaner Tablets
+    room: Small Spaces
+    category: Laundry Care
+    retailer: Amazon
+    price: "$18"
+    badge: Deep Clean
+    rating: "4.8"
+    image: images/blog/01.jpg
+    summary: Monthly maintenance tablets that break down detergent residue and musty odors inside front-load and top-load drums.
+    pros:
+      - Septic-safe deep drum descaler
+      - 12-month supply in one box
+    url: "https://www.amazon.com/s?k=washing+machine+cleaner+tablets&tag=mialecozy-20"
+  - id: linen-euro-covers
+    title: Washed Linen Euro Pillow Covers (Set of 2)
+    room: Bedroom
+    category: Pillows & Textiles
+    retailer: Amazon
+    price: "$38"
+    badge: Base Layer
+    rating: "4.8"
+    image: images/blog/02.jpg
+    summary: Calm neutral 26x26 European sham covers with hidden zippers that anchor any bed or deep sofa arrangement.
+    pros:
+      - Hidden zipper closure for clean edges
+      - Pre-washed soft matte linen texture
+    url: "https://www.amazon.com/s?k=washed+linen+euro+pillow+covers+set+of+2&tag=mialecozy-20"
+  - id: embroidered-accent-cover
+    title: Textured Embroidered Cotton Throw Pillow Cover
+    room: Living Room
+    category: Pillows & Textiles
+    retailer: Amazon
+    price: "$26"
+    badge: Tactile Pick
+    rating: "4.8"
+    image: images/blog/06.jpg
+    summary: Heavyweight cotton cover with subtle tonal embroidery that adds handcrafted warmth without busy color clashing.
+    pros:
+      - Rich raised stitching on front face
+      - Machine-washable gentle cycle
+    url: "https://www.amazon.com/s?k=embroidered+cotton+throw+pillow+cover+neutral&tag=mialecozy-20"
+  - id: botanical-novelty-pillow
+    title: Woven Floral & Botanical Accent Pillow Cover
+    room: Bedroom
+    category: Pillows & Textiles
+    retailer: Amazon
+    price: "$24"
+    badge: Charm Accent
+    rating: "4.7"
+    image: images/blog/07.jpg
+    summary: Playful single-motif botanical throw pillow cover designed to sit front-and-center as the personality piece of a pillow stack.
+    pros:
+      - Soft cotton-linen blend
+      - Pairs effortlessly with solid neutrals
+    url: "https://www.amazon.com/s?k=floral+botanical+throw+pillow+cover&tag=mialecozy-20"
+  - id: lumbar-bolster-pillow
+    title: Woven Striped Lumbar Bolster Pillow
+    room: Living Room
+    category: Pillows & Textiles
+    retailer: Amazon
+    price: "$32"
+    badge: Finishing Touch
+    rating: "4.8"
+    image: images/blog/03.jpg
+    summary: Elongated 14x24 lumbar pillow that ties mismatched rear shams together while giving lower-back support on sofas and beds.
+    pros:
+      - Includes supportive insert + removable cover
+      - Wide-stripe weave balances small florals
+    url: "https://www.amazon.com/s?k=woven+striped+lumbar+pillow+14x24&tag=mialecozy-20"
+  - id: quilted-floor-cushion
+    title: Tufted Cotton Velvet Floor Cushion
+    room: Living Room
+    category: Seating & Lounge
+    retailer: Amazon
+    price: "$45"
+    badge: Movie Night Pick
+    rating: "4.7"
+    image: images/blog/03.jpg
+    summary: Generous 24-inch tufted floor pillow with a stitched carry handle for relaxed extra seating that tucks away neatly.
+    pros:
+      - Thick supportive fill holds its shape
+      - Built-in handle for easy moving
+    url: "https://www.amazon.com/s?k=tufted+cotton+floor+cushion+large&tag=mialecozy-20"
+  - id: stretch-sofa-slipcover
+    title: Textured Jacquard Sofa Slipcover
+    room: Living Room
+    category: Seating & Lounge
+    retailer: Amazon
+    price: "$54"
+    badge: Sofa Refresh
+    rating: "4.6"
+    image: images/blog/02.jpg
+    summary: Tailored stretch-fit slipcover that conceals worn armrests and pet hair while staying tucked neatly into seat cushions.
+    pros:
+      - Non-slip foam tuckers included
+      - Machine washable for busy homes
+    url: "https://www.amazon.com/s?k=textured+stretch+sofa+slipcover+washable&tag=mialecozy-20"
+  - id: tie-dining-seat-cushions
+    title: Non-Slip Linen Dining Chair Seat Cushions (Set of 4)
+    room: Dining
+    category: Seating & Lounge
+    retailer: Amazon
+    price: "$48"
+    badge: Comfort Fix
+    rating: "4.8"
+    image: images/blog/03.jpg
+    summary: Memory-foam chair pads with secure fabric ties and grippy undersides that make wooden dining chairs comfortable for hours.
+    pros:
+      - Non-slip backing + corner ties
+      - Zippered washable linen-look covers
+    url: "https://www.amazon.com/s?k=non+slip+linen+dining+chair+cushions+set+of+4&tag=mialecozy-20"
+  - id: bouclé-accent-chair
+    title: Curved Wood & Bouclé Reading Accent Chair
+    room: Reading Nooks
+    category: Seating & Lounge
+    retailer: Amazon
+    price: "$189"
+    badge: Corner Hero
+    rating: "4.8"
+    image: images/blog/02.jpg
+    summary: Compact barrel-back armchair upholstered in warm ivory bouclé that fits bright bedroom and living room reading corners.
+    pros:
+      - Supportive curved backrest for reading
+      - Slim footprint fits tight corners
+    url: "https://www.amazon.com/s?k=boucle+accent+reading+chair+wood+legs&tag=mialecozy-20"
+  - id: compact-side-table
+    title: Round Solid Wood Drink & Book Side Table
+    room: Reading Nooks
+    category: Tables & Accents
+    retailer: Amazon
+    price: "$58"
+    badge: Small-Space Fit
+    rating: "4.8"
+    image: images/blog/01.jpg
+    summary: Pedestal-style solid wood side table sized just right for a mug of tea, a paperback, and a small reading lamp.
+    pros:
+      - 14-inch footprint tucks beside any chair
+      - Tool-free 3-minute assembly
+    url: "https://www.amazon.com/s?k=small+round+solid+wood+pedestal+side+table&tag=mialecozy-20"
+  - id: striped-peel-wallpaper
+    title: Classic Vertical Stripe Peel-and-Stick Wallpaper
+    room: Living Room
+    category: Peel & Stick Walls
+    retailer: Amazon
+    price: "$36"
+    badge: Height Trick
+    rating: "4.7"
+    image: images/blog/05.jpg
+    summary: Matte woven-look vertical stripe vinyl that visually lifts low ceilings and removes cleanly without damaging cured paint.
+    pros:
+      - Repositionable during installation
+      - Wipeable matte finish
+    url: "https://www.amazon.com/s?k=vertical+stripe+peel+and+stick+wallpaper+neutral&tag=mialecozy-20"
+  - id: floral-peel-wallpaper
+    title: Soft Botanical Floral Peel-and-Stick Wallpaper
+    room: Bedroom
+    category: Peel & Stick Walls
+    retailer: Amazon
+    price: "$39"
+    badge: Bedroom Softness
+    rating: "4.8"
+    image: images/blog/07.jpg
+    summary: Hand-painted meadow botanical print in muted sage and cream that pairs effortlessly with plain white or oat bedding.
+    pros:
+      - Grid-lined backing for straight cuts
+      - Renter-friendly removable adhesive
+    url: "https://www.amazon.com/s?k=sage+botanical+floral+peel+and+stick+wallpaper&tag=mialecozy-20"
+  - id: grasscloth-peel-wallpaper
+    title: Warm Grasscloth-Look Peel-and-Stick Wallpaper
+    room: Living Room
+    category: Peel & Stick Walls
+    retailer: Amazon
+    price: "$42"
+    badge: Organic Texture
+    rating: "4.7"
+    image: images/blog/01.jpg
+    summary: Faux-woven grasscloth texture that brings natural warmth and depth to entryway or headboard walls without busy patterns.
+    pros:
+      - Subtle textured print hides minor wall flaws
+      - Seamless neutral backdrop for art
+    url: "https://www.amazon.com/s?k=faux+grasscloth+peel+and+stick+wallpaper+beige&tag=mialecozy-20"
+  - id: tropical-peel-mural
+    title: Moisture-Rated Tropical Palm Peel-and-Stick Wallpaper
+    room: Bathroom
+    category: Peel & Stick Walls
+    retailer: Amazon
+    price: "$44"
+    badge: Moisture Rated
+    rating: "4.7"
+    image: images/blog/06.jpg
+    summary: Lush botanical palm print rated for powder rooms, dining nooks, and statement accent walls.
+    pros:
+      - Steam- and moisture-resistant vinyl
+      - Bold focal-wall impact in one afternoon
+    url: "https://www.amazon.com/s?k=tropical+palm+peel+and+stick+wallpaper+bathroom&tag=mialecozy-20"
+  - id: nursery-botanical-wallpaper
+    title: Soft Woodland & Botanical Nursery Wallpaper
+    room: Bedroom
+    category: Nursery & Kids
+    retailer: Amazon
+    price: "$40"
+    badge: Grows With Child
+    rating: "4.9"
+    image: images/blog/07.jpg
+    summary: Gentle leafy woodland peel-and-stick wallpaper in low-VOC matte finish that transitions smoothly from nursery to big-kid room.
+    pros:
+      - Low-VOC water-based inks
+      - Peel-and-stick for easy future updates
+    url: "https://www.amazon.com/s?k=nursery+botanical+woodland+peel+and+stick+wallpaper&tag=mialecozy-20"
+  - id: embroidered-baby-keepsake
+    title: Custom Embroidered Knit Baby Keepsake Blanket
+    room: Bedroom
+    category: Nursery & Kids
+    retailer: Amazon
+    price: "$36"
+    badge: Heirloom Gift
+    rating: "4.9"
+    image: images/blog/02.jpg
+    summary: Soft organic cotton knit keepsake personalized with name or birth date—beautifully draped on a rocking chair or shelf.
+    pros:
+      - 100% breathable combed cotton
+      - Timeless keepsake embroidery
+    url: "https://www.amazon.com/s?k=personalized+embroidered+knit+baby+blanket&tag=mialecozy-20"
+  - id: nursery-plush-keepsake
+    title: Heirloom Linen Woodland Plush Shelf Toy
+    room: Bedroom
+    category: Nursery & Kids
+    retailer: Amazon
+    price: "$24"
+    badge: Shelf Accent
+    rating: "4.8"
+    image: images/blog/06.jpg
+    summary: Soft linen-cotton woodland animal plush designed for high nursery bookshelves well away from the cot.
+    pros:
+      - Neutral heirloom fabrics
+      - Lightweight decorative shelf piece
+    url: "https://www.amazon.com/s?k=linen+woodland+plush+nursery+decor&tag=mialecozy-20"
+  - id: nursery-glider-pillow
+    title: Supportive Linen Nursery Nursing & Lumbar Cushion
+    room: Bedroom
+    category: Nursery & Kids
+    retailer: Amazon
+    price: "$35"
+    badge: 3AM Comfort
+    rating: "4.8"
+    image: images/blog/03.jpg
+    summary: Ergonomic arm and lower-back support cushion with removable washable linen cover for late-night feeding chairs.
+    pros:
+      - Supportive firm-yet-soft memory fill
+      - Machine-washable zippered cover
+    url: "https://www.amazon.com/s?k=linen+lumbar+support+pillow+nursery+chair&tag=mialecozy-20"

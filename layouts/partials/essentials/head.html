@@ -1,7 +1,29 @@
 {{- /* Resource Hints & Google Fonts */ -}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+
+{{- /* Preload LCP Hero Image on Homepage & Article Pages */ -}}
+{{- if .IsHome -}}
+  {{- $posts := where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "posts")) -}}
+  {{- range first 1 $posts -}}
+    {{- with .Params.image -}}
+      {{- if fileExists (add "assets/" .) -}}
+        {{- $lcp := (resources.Get .).Fill "900x540 Smart webp q85" -}}
+<link rel="preload" as="image" href="{{ $lcp.RelPermalink }}" type="image/webp" fetchpriority="high">
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if and .IsPage (in (site.Params.mainSections | default (slice "posts")) .Section) -}}
+  {{- with .Params.image -}}
+    {{- if fileExists (add "assets/" .) -}}
+      {{- $lcp := (resources.Get .).Fill "960x620 Smart webp q85" -}}
+<link rel="preload" as="image" href="{{ $lcp.RelPermalink }}" type="image/webp" fetchpriority="high">
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 
 {{- /* Main Stylesheets (SASS + Plugins) */ -}}
 {{ partial "essentials/style.html" . }}

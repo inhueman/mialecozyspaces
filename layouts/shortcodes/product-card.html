@@ -32,7 +32,7 @@
         <span class="affiliate-badge-inline">{{ $badge }}{{ with $room }} &middot; {{ . }}{{ end }}</span>
         {{ with $price }}<span class="price-tag">{{ . }}</span>{{ end }}
       </div>
-      <h4 class="h5 mb-2">{{ $title }}</h4>
+      <h3 class="h5 mb-2">{{ $title }}</h3>
       {{ with $summary }}<p class="small mb-3">{{ . | markdownify }}</p>{{ end }}
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <span class="small text-muted">Available via <strong>{{ $retailer }}</strong></span>

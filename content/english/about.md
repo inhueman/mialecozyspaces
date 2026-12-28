@@ -25,6 +25,6 @@ When we feature a piece in our **Curated Shop** or inside a room guide, we evalu
 
 ## Reader-Supported Transparency
 
-Miale Cozy Spaces is reader-supported. Some links to home retailers in our guides and shop pages are affiliate links, meaning we may earn a small commission at no additional cost to you if you choose to make a purchase. We only highlight pieces that fit our editorial standards and genuinely elevate a space.
+Miale Cozy Spaces is reader-supported through affiliate partnerships with **Amazon Associates**, **CJ Affiliate (Commission Junction)**, and **Impact** home & interior brands. Some links in our guides and shop pages are affiliate links, meaning we may earn a small commission at no additional cost to you if you choose to make a purchase. We only highlight pieces that fit our editorial standards and genuinely elevate a space.
 
 Have a room dilemma or collaboration idea? [Reach out to our editorial desk](/contact/)—we'd love to hear from you.

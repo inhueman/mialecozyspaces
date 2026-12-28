@@ -21,12 +21,9 @@
     {{- block "main" . }}{{ end -}}
   </main>
 
+  {{- partial "components/social-strip.html" . -}}
   {{- partial "essentials/footer.html" . -}}
 
-  {{- if hugo.IsProduction -}}
-    {{- partialCached "essentials/script.html" . -}}
-  {{- else -}}
-    {{- partial "essentials/script.html" . -}}
-  {{- end -}}
+  {{- partial "essentials/script.html" . -}}
 </body>
 </html>
