@@ -96,4 +96,4 @@ Online marketplaces like Etsy, Facebook Marketplace, and Craigslist can be great
 
 ## Conclusion
 
-Decorating your home on a budget doesn’t mean sacrificing style or comfort. With these ten budget-friendly home decor ideas, you can refresh your space without breaking the bank. From thrift store finds to DIY projects, there are countless ways to create a beautiful home that reflects your personality. I encourage you to try out these ideas and share your own budget-friendly tips in the comments below! Let’s inspire each other to create stylish, affordable homes!
+Decorating your home on a budget doesn’t mean sacrificing style or comfort. With these ten budget-friendly home decor ideas, you can refresh your space without breaking the bank. From thrift store finds to DIY projects, there are countless ways to create a beautiful home that reflects your personality.

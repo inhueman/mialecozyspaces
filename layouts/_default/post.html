@@ -1,20 +1,21 @@
 <article class="card post-card border-0 h-100">
+  {{ if .Params.image }}
   <div class="card-img-wrapper">
-    {{ with .Params.categories }}
-      {{ range first 1 . }}
-        {{ if . }}
-        <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="badge-overlay">{{ . }}</a>
-        {{ end }}
-      {{ end }}
-    {{ end }}
-    {{ if .Params.image }}
     <a href="{{ .RelPermalink }}" class="d-block overflow-hidden">
       {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 card-photo" "Size" "540x360" "Alt" .Title) }}
     </a>
-    {{ end }}
   </div>
+  {{ end }}
   <div class="card-body">
-    <div class="card-date-line mb-2">
+    <div class="card-date-line d-flex align-items-center gap-2 mb-2">
+      {{ with .Params.categories }}
+        {{ range first 1 . }}
+          {{ if . }}
+          <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="compact-cat-link">{{ . }}</a>
+          <span>&middot;</span>
+          {{ end }}
+        {{ end }}
+      {{ end }}
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
     </div>
     <h3 class="post-title mb-2">

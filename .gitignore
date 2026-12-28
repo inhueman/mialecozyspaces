@@ -1,2 +1,4 @@
-# Local Netlify folder
+# Local build & platform folders
 .netlify
+.wrangler
+.hugo_build.lock

@@ -42,25 +42,25 @@
               <div class="hero-slide-media">
                 {{ $prio := cond (eq $idx 0) "high" "low" }}
                 <a href="{{ $post.RelPermalink }}" tabindex="-1">
-                  {{ partial "images/image.html" (dict "Src" $post.Params.image "Class" "w-100 hero-slide-img" "Size" "900x620" "Alt" $post.Title "Priority" $prio) }}
+                  {{ partial "images/image.html" (dict "Src" $post.Params.image "Class" "w-100 hero-slide-img" "Size" "900x540" "Alt" $post.Title "Priority" $prio) }}
                 </a>
-                <div class="hero-slide-overlay">
-                  <div class="d-flex align-items-center gap-2 mb-2">
-                    {{ with $post.Params.categories }}
-                      {{ range first 1 . }}
-                      <span class="hero-cat-pill">{{ . }}</span>
-                      {{ end }}
+              </div>
+              <div class="hero-slide-body">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  {{ with $post.Params.categories }}
+                    {{ range first 1 . }}
+                    <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="hero-cat-pill">{{ . }}</a>
                     {{ end }}
-                    <span class="hero-read-pill">{{ $post.ReadingTime }} min read</span>
-                  </div>
-                  <h2 class="hero-slide-title mb-2">
-                    <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
-                  </h2>
-                  <p class="hero-slide-excerpt mb-3 d-none d-sm-block">{{ $post.Description | default ($post.Summary | plainify) | truncate 115 }}</p>
-                  <a href="{{ $post.RelPermalink }}" class="hero-slide-cta">
-                    Read the Guide <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
-                  </a>
+                  {{ end }}
+                  <span class="hero-read-pill">{{ $post.ReadingTime }} min read</span>
                 </div>
+                <h2 class="hero-slide-title mb-2">
+                  <a href="{{ $post.RelPermalink }}">{{ $post.Title }}</a>
+                </h2>
+                <p class="hero-slide-excerpt mb-3">{{ $post.Description | default ($post.Summary | plainify) | truncate 135 }}</p>
+                <a href="{{ $post.RelPermalink }}" class="continue-reading-link">
+                  Read the Guide <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
               </div>
             </div>
             {{ end }}
@@ -158,15 +158,16 @@
       <div class="col-lg-7">
         <article class="featured-story-card h-100">
           <a href="{{ .RelPermalink }}" class="featured-story-media">
-            {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 h-100" "Size" "820x560" "Alt" .Title) }}
-            {{ with .Params.categories }}
-              {{ range first 1 . }}
-              <span class="badge-overlay">{{ . }}</span>
-              {{ end }}
-            {{ end }}
+            {{ partial "images/image.html" (dict "Src" .Params.image "Class" "w-100 h-100" "Size" "820x520" "Alt" .Title) }}
           </a>
           <div class="featured-story-body">
             <div class="story-meta mb-2">
+              {{ with .Params.categories }}
+                {{ range first 1 . }}
+                <a href="{{ "categories" | relURL }}/{{ . | urlize | lower }}/" class="compact-cat-link">{{ . }}</a>
+                <span>&middot;</span>
+                {{ end }}
+              {{ end }}
               <span><i class="fas fa-calendar-alt me-1" aria-hidden="true"></i>{{ .Date.Format "Jan 2, 2006" }}</span>
               <span>&middot;</span>
               <span><i class="fas fa-clock me-1" aria-hidden="true"></i>{{ .ReadingTime }} min read</span>
@@ -222,27 +223,18 @@
         <span class="eyebrow-tag">Fresh Inspiration</span>
         <h2 class="section-display-title mt-2 mb-0">{{ i18n "latest_posts" }}</h2>
       </div>
-      <span class="small text-muted">Thoughtful tips for every square foot</span>
+      <a href="{{ "posts/" | relLangURL }}" class="editorial-link">
+        View All {{ len $posts }} Guides <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+      </a>
     </div>
 
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 staggered-grid">
-      {{ $paginator := .Paginate $posts }}
-      {{ with $paginator }}
-        {{ range .Pages }}
-          <div class="col">
-            {{ .Render "post" }}
-          </div>
-        {{ end }}
+      {{ range first 6 $posts }}
+        <div class="col">
+          {{ .Render "post" }}
+        </div>
       {{ end }}
     </div>
-
-    {{ if .Paginator }}
-      {{ if gt .Paginator.TotalPages 1 }}
-      <div class="mt-5">
-        {{ partial "components/custom-pagination.html" . }}
-      </div>
-      {{ end }}
-    {{ end }}
   </div>
 </section>
 

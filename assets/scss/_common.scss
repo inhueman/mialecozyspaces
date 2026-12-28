@@ -16,6 +16,10 @@ img {
   height: auto;
 }
 
+picture {
+  display: block;
+}
+
 a {
   color: var(--brand-accent);
   text-decoration: none;

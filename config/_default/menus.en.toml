@@ -53,13 +53,13 @@ url = "posts/"
 weight = 3
 
 [[main]]
-name = "Curated Shop"
-url = "shop/"
+name = "About"
+url = "about/"
 weight = 4
 
 [[main]]
-name = "About"
-url = "about/"
+name = "Contact"
+url = "contact/"
 weight = 5
 
 
