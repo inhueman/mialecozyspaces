@@ -97,3 +97,22 @@ Online marketplaces like Etsy, Facebook Marketplace, and Craigslist can be great
 ## Conclusion
 
 Decorating your home on a budget doesn’t mean sacrificing style or comfort. With these ten budget-friendly home decor ideas, you can refresh your space without breaking the bank. From thrift store finds to DIY projects, there are countless ways to create a beautiful home that reflects your personality.
+
+## How to Plan a Weekend Room Refresh Under \$100
+
+If you want to see an immediate difference without tackling every room at once, choose one high-traffic space—usually the living room or bedroom—and divide your budget across three tactile zones: lighting, greenery, and soft textiles.
+
+- **Lighting (\$25–\$35):** Swap cool overhead bulbs for warm 2700K LED bulbs and add one thrifted table lamp with a fresh linen drum shade. Changing the color temperature alone softens harsh edges, warms up wood tones, and makes even rental walls look more considered after sunset.
+- **Greenery & Vessels (\$20–\$30):** Pick up one trailing pothos or snake plant and pot it in an unglazed terracotta planter with a matching saucer. Natural clay brings earthy warmth and visual weight to coffee tables, windowsills, and open shelving.
+- **Textiles & Anchors (\$35–\$45):** Layer a single textured throw blanket over your sofa arm or replace two worn cushion covers with matte cotton or washed linen. Stick to a calm two-color palette so the new pieces quietly tie together what you already own.
+
+## Common Budget Decorating Mistakes to Avoid
+
+Stretching a small budget works best when you avoid quick impulse buys that end up feeling cluttered a month later. Keep these simple guardrails in mind before checking out:
+
+- **Skipping measurements:** Even the best thrift-store find becomes a headache if it blocks a doorway or dwarfs a narrow side table. Keep a small tape measure and a note of your key room dimensions on your phone.
+- **Buying matching sets:** Purchasing an entire matching furniture or pillow set often flattens a room and makes it look staged. Mixing one vintage wood piece with modern ceramic accents and woven baskets creates far more warmth and depth.
+- **Ignoring vertical space:** Floor-bound clutter makes small rooms feel cramped. Before buying another console or basket, look at the empty wall space above a sofa, desk, or radiator—simple floating shelves or leaned framed prints often solve the visual gap for less.
+- **Forgetting negative space:** An editorial room breathes. Leave at least a third of your coffee table, dresser, or shelf surface completely clear so the pieces you do display stand out with intention.
+
+Start with one corner, live with the changes for a week, and adjust lighting or placement before spending another dollar. Thoughtful editing almost always outperforms buying more.

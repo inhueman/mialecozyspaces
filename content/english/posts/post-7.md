@@ -76,6 +76,27 @@ Finally, adopting sustainable practices within your home is essential for creati
 
 Sustainable home decor is not just about making environmentally friendly choices; it’s about creating beautiful spaces that reflect our values while caring for our planet. By implementing these eco-friendly tips—from choosing sustainable materials to engaging in creative DIY projects—you can transform your living space into an inviting haven that promotes well-being and sustainability.
 
+## Sustainable Buying Checklist: Questions to Ask Before You Shop
+
+The greenest home piece is always the one that stays in your home for a decade rather than ending up on the curb after one trend cycle. Before bringing anything new inside, run through this quick five-question filter:
+
+- **Can I repair, refinish, or re-cover it?** Solid wood tables, slipcovered sofas, and removable pillow covers can evolve with your taste for years, whereas glued particleboard rarely survives a second move.
+- **What is it actually made from?** Look for natural, renewable, or recycled fibers such as organic cotton, European flax linen, wool, jute, FSC-certified wood, stoneware, and recycled glass.
+- **Does it emit indoor VOCs?** Paints, pressed woods, and heavily fragranced synthetic candles can quietly affect indoor air quality. Choosing low-VOC paints, solid timber, and phthalate-free soy or beeswax candles makes rooms healthier to breathe in every day.
+- **Does it fit my real dimensions and habits?** A beautiful vintage piece only reduces waste if it genuinely serves your routine and won't be replaced six months later.
+- **Could I source it secondhand first?** Local thrift stores, architectural salvage yards, estate sales, and neighborhood marketplaces regularly offer higher-quality craftsmanship for a fraction of retail prices.
+
+## Small Eco Swaps That Deliver Immediate Impact
+
+You don't need to renovate your home to make meaningful progress. Start with small, low-cost swaps that pay off immediately in both warmth and longevity:
+
+- **Switch to warm 2700K LED bulbs** across every lamp and ceiling fixture to cut electricity use dramatically while keeping inviting evening light.
+- **Swap synthetic rugs for natural fibers** like braided jute, sisal, or wool blends that biodegrade naturally and ground bright spaces with rich organic texture.
+- **Replace disposable paper towels and sprays** with washable linen cloths, refillable amber glass bottles, and simple plant-based cleaners stored neatly on a wooden tray.
+- **Care for plants intentionally** by potting them in breathable terracotta with proper drainage saucers and propagating cuttings in glass jars to share with friends.
+
+Every mindful swap adds up to a calmer, healthier home that looks deeply personal rather than mass-produced.
+
 {{< product-card id="woven-jute-rug" >}}
 
 ## Keep Exploring
